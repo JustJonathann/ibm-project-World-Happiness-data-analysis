@@ -1,0 +1,288 @@
+{
+  "total_rows": 782,
+  "unique_countries": 167,
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "dropped_rows": 0,
+  "global_mean_score": 5.379,
+  "global_max_score": 7.769,
+  "global_min_score": 2.693,
+  "yearly_avg": [
+    {
+      "Year": 2015,
+      "Score": 5.376,
+      "GDP": 0.846,
+      "Social_Support": 0.991,
+      "Health": 0.63,
+      "Freedom": 0.429,
+      "Generosity": 0.237,
+      "Corruption": 0.143
+    },
+    {
+      "Year": 2016,
+      "Score": 5.382,
+      "GDP": 0.954,
+      "Social_Support": 0.794,
+      "Health": 0.558,
+      "Freedom": 0.371,
+      "Generosity": 0.243,
+      "Corruption": 0.138
+    },
+    {
+      "Year": 2017,
+      "Score": 5.354,
+      "GDP": 0.985,
+      "Social_Support": 1.189,
+      "Health": 0.551,
+      "Freedom": 0.409,
+      "Generosity": 0.247,
+      "Corruption": 0.123
+    },
+    {
+      "Year": 2018,
+      "Score": 5.376,
+      "GDP": 0.891,
+      "Social_Support": 1.213,
+      "Health": 0.597,
+      "Freedom": 0.455,
+      "Generosity": 0.181,
+      "Corruption": 0.112
+    },
+    {
+      "Year": 2019,
+      "Score": 5.407,
+      "GDP": 0.905,
+      "Social_Support": 1.209,
+      "Health": 0.725,
+      "Freedom": 0.393,
+      "Generosity": 0.185,
+      "Corruption": 0.111
+    }
+  ],
+  "top10": [
+    {
+      "Country": "Denmark",
+      "Avg_Score": 7.546
+    },
+    {
+      "Country": "Norway",
+      "Avg_Score": 7.541
+    },
+    {
+      "Country": "Finland",
+      "Avg_Score": 7.538
+    },
+    {
+      "Country": "Switzerland",
+      "Avg_Score": 7.511
+    },
+    {
+      "Country": "Iceland",
+      "Avg_Score": 7.511
+    },
+    {
+      "Country": "Netherlands",
+      "Avg_Score": 7.405
+    },
+    {
+      "Country": "Canada",
+      "Avg_Score": 7.351
+    },
+    {
+      "Country": "Sweden",
+      "Avg_Score": 7.319
+    },
+    {
+      "Country": "New Zealand",
+      "Avg_Score": 7.313
+    },
+    {
+      "Country": "Australia",
+      "Avg_Score": 7.276
+    }
+  ],
+  "bottom10": [
+    {
+      "Country": "Burundi",
+      "Avg_Score": 3.079
+    },
+    {
+      "Country": "Central African Republic",
+      "Avg_Score": 3.134
+    },
+    {
+      "Country": "Syria",
+      "Avg_Score": 3.292
+    },
+    {
+      "Country": "South Sudan",
+      "Avg_Score": 3.383
+    },
+    {
+      "Country": "Rwanda",
+      "Avg_Score": 3.439
+    },
+    {
+      "Country": "Tanzania",
+      "Avg_Score": 3.466
+    },
+    {
+      "Country": "Afghanistan",
+      "Avg_Score": 3.513
+    },
+    {
+      "Country": "Togo",
+      "Avg_Score": 3.544
+    },
+    {
+      "Country": "Yemen",
+      "Avg_Score": 3.626
+    },
+    {
+      "Country": "Madagascar",
+      "Avg_Score": 3.745
+    }
+  ],
+  "correlation_2019": {
+    "Score": {
+      "Score": 1.0,
+      "GDP": 0.794,
+      "Social_Support": 0.777,
+      "Health": 0.78,
+      "Freedom": 0.567,
+      "Generosity": 0.076,
+      "Corruption": 0.386
+    },
+    "GDP": {
+      "Score": 0.794,
+      "GDP": 1.0,
+      "Social_Support": 0.755,
+      "Health": 0.835,
+      "Freedom": 0.379,
+      "Generosity": -0.08,
+      "Corruption": 0.299
+    },
+    "Social_Support": {
+      "Score": 0.777,
+      "GDP": 0.755,
+      "Social_Support": 1.0,
+      "Health": 0.719,
+      "Freedom": 0.447,
+      "Generosity": -0.048,
+      "Corruption": 0.182
+    },
+    "Health": {
+      "Score": 0.78,
+      "GDP": 0.835,
+      "Social_Support": 0.719,
+      "Health": 1.0,
+      "Freedom": 0.39,
+      "Generosity": -0.03,
+      "Corruption": 0.295
+    },
+    "Freedom": {
+      "Score": 0.567,
+      "GDP": 0.379,
+      "Social_Support": 0.447,
+      "Health": 0.39,
+      "Freedom": 1.0,
+      "Generosity": 0.27,
+      "Corruption": 0.439
+    },
+    "Generosity": {
+      "Score": 0.076,
+      "GDP": -0.08,
+      "Social_Support": -0.048,
+      "Health": -0.03,
+      "Freedom": 0.27,
+      "Generosity": 1.0,
+      "Corruption": 0.327
+    },
+    "Corruption": {
+      "Score": 0.386,
+      "GDP": 0.299,
+      "Social_Support": 0.182,
+      "Health": 0.295,
+      "Freedom": 0.439,
+      "Generosity": 0.327,
+      "Corruption": 1.0
+    }
+  },
+  "descriptive_stats": {
+    "Score": {
+      "count": 782.0,
+      "mean": 5.379,
+      "std": 1.127,
+      "min": 2.693,
+      "25%": 4.51,
+      "50%": 5.322,
+      "75%": 6.19,
+      "max": 7.769
+    },
+    "GDP": {
+      "count": 782.0,
+      "mean": 0.916,
+      "std": 0.407,
+      "min": 0.0,
+      "25%": 0.606,
+      "50%": 0.982,
+      "75%": 1.236,
+      "max": 2.096
+    },
+    "Social_Support": {
+      "count": 782.0,
+      "mean": 1.078,
+      "std": 0.33,
+      "min": 0.0,
+      "25%": 0.869,
+      "50%": 1.125,
+      "75%": 1.327,
+      "max": 1.644
+    },
+    "Health": {
+      "count": 782.0,
+      "mean": 0.612,
+      "std": 0.248,
+      "min": 0.0,
+      "25%": 0.44,
+      "50%": 0.647,
+      "75%": 0.808,
+      "max": 1.141
+    },
+    "Freedom": {
+      "count": 782.0,
+      "mean": 0.411,
+      "std": 0.153,
+      "min": 0.0,
+      "25%": 0.31,
+      "50%": 0.431,
+      "75%": 0.531,
+      "max": 0.724
+    },
+    "Generosity": {
+      "count": 782.0,
+      "mean": 0.219,
+      "std": 0.122,
+      "min": 0.0,
+      "25%": 0.13,
+      "50%": 0.202,
+      "75%": 0.279,
+      "max": 0.838
+    },
+    "Corruption": {
+      "count": 781.0,
+      "mean": 0.125,
+      "std": 0.106,
+      "min": 0.0,
+      "25%": 0.054,
+      "50%": 0.091,
+      "75%": 0.156,
+      "max": 0.552
+    }
+  }
+}

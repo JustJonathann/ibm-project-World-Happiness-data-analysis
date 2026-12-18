@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>World Happiness Report — Analysis 2015–2019</title>
+<style>
+  :root {
+    --grad-page:   linear-gradient(135deg, #1b1145 0%, #1e3a8a 35%, #0e7490 70%, #0f766e 100%);
+    --grad-header: linear-gradient(100deg, #312e81 0%, #1d4ed8 45%, #0891b2 100%);
+    --grad-panel:  linear-gradient(180deg, rgba(23,17,70,0.94) 0%, rgba(12,40,92,0.94) 55%, rgba(8,62,84,0.94) 100%);
+    --grad-accent: linear-gradient(90deg, #6366f1, #3b82f6, #06b6d4);
+    --grad-soft:   linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #ccfbf1 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    background: var(--grad-page);
+    background-attachment: fixed;
+    color: #1f2328;
+    min-height: 100vh;
+  }
+
+  /* ══════════════════════════════════════════
+     THREE-PANEL LAYOUT
+  ══════════════════════════════════════════ */
+
+  .page-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+  .panels {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+  }
+
+  /* ── LEFT: fixed navigation sidebar ── */
+  .left-nav {
+    width: 210px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--grad-panel);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(129,140,248,0.35);
+    padding: 24px 10px 32px;
+    scrollbar-width: thin;
+  }
+  .left-nav::-webkit-scrollbar { width: 4px; }
+  .left-nav::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 2px; }
+
+  .nav-brand {
+    font-size: 13px; font-weight: 800;
+    background: linear-gradient(90deg, #a5b4fc, #67e8f9);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    text-align: center; margin-bottom: 20px; letter-spacing: .02em;
+    padding: 0 6px; line-height: 1.4;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 8px 12px;
+    margin-bottom: 3px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: #b6c8ee;
+    text-decoration: none;
+    transition: background .18s, color .18s, transform .18s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-link:hover {
+    background: rgba(99,102,241,0.22);
+    color: #e0e7ff;
+    transform: translateX(2px);
+  }
+  .nav-link.active {
+    background: linear-gradient(90deg, rgba(99,102,241,0.55), rgba(6,182,212,0.30));
+    border-left: 3px solid #67e8f9;
+    color: #ffffff;
+    font-weight: 700;
+    padding-left: 10px;
+  }
+
+  /* ── CENTRE: main scrollable content ── */
+  .centre-content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    background: var(--grad-soft);
+  }
+
+  /* ── RIGHT: summary / details panel ── */
+  .right-panel {
+    width: 240px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--grad-panel);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-left: 1px solid rgba(129,140,248,0.35);
+    padding: 20px 14px 32px;
+    scrollbar-width: thin;
+  }
+  .right-panel::-webkit-scrollbar { width: 4px; }
+  .right-panel::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 2px; }
+
+  /* ── right panel cards ── */
+  .rp-card {
+    background: linear-gradient(145deg, rgba(49,46,129,0.55), rgba(8,70,100,0.45));
+    border: 1px solid rgba(129,140,248,0.35);
+    border-radius: 14px;
+    padding: 15px 15px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 18px rgba(20,16,70,0.45);
+  }
+  .rp-card-title {
+    font-size: 12px; font-weight: 800; color: #a5f3fc;
+    margin-bottom: 10px; letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .rp-row {
+    display: flex; justify-content: space-between;
+    padding: 5px 0; border-bottom: 1px solid rgba(129,140,248,0.20);
+    font-size: 12px;
+  }
+  .rp-row:last-child { border-bottom: none; }
+  .rp-row .rk { color: #93a8d8; }
+  .rp-row .rv { color: #e8f1ff; font-weight: 600; text-align: right; max-width: 140px; }
+  .rp-desc {
+    font-size: 11.5px; color: #b6cdf0; line-height: 1.6; margin-top: 8px;
+  }
+  .rp-link {
+    display: inline-block; margin-top: 8px; font-size: 11.5px;
+    color: #67e8f9; font-weight: 600; text-decoration: none;
+    word-break: break-all;
+  }
+  .rp-link:hover { text-decoration: underline; }
+
+  /* ── header ── */
+  .header {
+    background: var(--grad-header);
+    color: #fff;
+    padding: 28px 32px 22px;
+    box-shadow: 0 4px 24px rgba(30,58,138,0.45);
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8, #34d399);
+  }
+  .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .header p  { color: #d6e8ff; font-size: 12.5px; }
+
+  /* ── layout (centre panel inner wrapper) ── */
+  .container { max-width: 980px; margin: 0 auto; padding: 28px 22px 60px; }
+
+  /* ── responsive: collapse to single column on small screens ── */
+  @media (max-width: 900px) {
+    .left-nav, .right-panel { display: none; }
+    .centre-content { width: 100%; }
+  }
+
+  /* ── section heading ── */
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #6366f1, #3b82f6, #06b6d4, rgba(6,182,212,0)) 1;
+  }
+
+  /* ── KPI tiles ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid #dbe4f5;
+    border-top: 3px solid #3b82f6;
+    border-image: linear-gradient(90deg, #6366f1, #06b6d4) 1;
+    border-image-width: 3px 0 0 0;
+    border-radius: 10px;
+    padding: 20px 18px;
+    box-shadow: 0 2px 10px rgba(59,100,200,0.10);
+  }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #57606a; margin-bottom: 6px; }
+  .kpi .value { font-size: 28px; font-weight: 700; color: #3b82d4; }
+  .kpi .sub   { font-size: 11px; color: #57606a; margin-top: 2px; }
+
+  /* ── card ── */
+  .card {
+    background: #fff;
+    border: 1px solid #dbe4f5;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(59,100,200,0.10);
+  }
+  .card h3 { font-size: 14px; font-weight: 600; margin-bottom: 16px; color: #1e1b4b; }
+
+  /* ── chart images ── */
+  .chart-img { width: 100%; height: auto; display: block; border-radius: 6px; }
+
+  /* ── 2-col grid ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── stats table ── */
+  .stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .stats-table th {
+    background: linear-gradient(180deg, #eef2ff, #e6eefc);
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #c7d2fe;
+    color: #4338ca;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .stats-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eef1f8;
+  }
+  .stats-table tr:last-child td { border-bottom: none; }
+  .stats-table tr:hover td { background: #f3f6ff; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ── rank badge ── */
+  .rank { display: inline-block; width: 24px; height: 24px; border-radius: 50%;
+          background: linear-gradient(135deg, #6366f1, #06b6d4);
+          color: #fff; font-size: 11px; font-weight: 700;
+          text-align: center; line-height: 24px; }
+  .rank.red { background: linear-gradient(135deg, #f43f5e, #f97316); }
+
+  /* ── correlation pill ── */
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .pill-high   { background: linear-gradient(90deg, #dcfce7, #d1fae5); color: #15803d; }
+  .pill-mid    { background: linear-gradient(90deg, #fef9c3, #fef3c7); color: #854d0e; }
+  .pill-low    { background: #f3f4f6; color: #57606a; }
+
+  /* ── yearly trend inline ── */
+  .trend-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .trend-bar-wrap { flex: 1; background: #e8edf8; border-radius: 4px; height: 12px; overflow: hidden; }
+  .trend-bar { height: 100%; background: linear-gradient(90deg, #6366f1, #3b82f6, #06b6d4); border-radius: 4px; }
+  .trend-year { font-size: 12px; color: #57606a; width: 36px; }
+  .trend-val  { font-size: 13px; font-weight: 600; width: 44px; text-align: right; }
+
+  /* ── insight box ── */
+  .insight {
+    background: linear-gradient(90deg, #eef2ff 0%, #e0f2fe 60%, #ecfeff 100%);
+    border-left: 4px solid #6366f1;
+    border-image: linear-gradient(180deg, #6366f1, #06b6d4) 1;
+    border-image-width: 0 0 0 4px;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #1f2328;
+  }
+  .insight strong { color: #4338ca; }
+
+  /* ── footer ── */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #6b7280;
+    border-top: 1px solid #c7d2fe;
+    padding-top: 20px;
+    margin-top: 48px;
+  }
+
+  /* ══════════════════════════════════════════
+     DATA CLEANING — section-specific styles
+  ══════════════════════════════════════════ */
+
+  /* summary banner */
+  .clean-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .clean-kpi {
+    background: linear-gradient(160deg, #ffffff 0%, #f3f6ff 100%);
+    border: 1px solid #dbe4f5;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 4px;
+    box-shadow: 0 2px 10px rgba(59,100,200,0.08);
+  }
+  .clean-kpi .ck-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #57606a; }
+  .clean-kpi .ck-val   { font-size: 22px; font-weight: 700; }
+  .clean-kpi .ck-sub   { font-size: 11px; color: #57606a; }
+  .ck-green  { color: #15803d; }
+  .ck-amber  { color: #b45309; }
+  .ck-red    { color: #dc2626; }
+  .ck-blue   { color: #1d4ed8; }
+
+  /* before/after issue cards */
+  .issue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 700px) { .issue-grid { grid-template-columns: 1fr; } }
+
+  .issue-card {
+    border-radius: 10px;
+    border: 1px solid #dbe4f5;
+    overflow: hidden;
+  }
+  .issue-card .ic-head {
+    padding: 11px 16px;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ic-head-problem { background: linear-gradient(90deg, #fef2f2, #ffe4e6); color: #991b1b; border-bottom: 1px solid #fecaca; }
+  .ic-head-fix     { background: linear-gradient(90deg, #f0fdf4, #d1fae5); color: #14532d; border-bottom: 1px solid #bbf7d0; }
+  .issue-card .ic-body {
+    padding: 14px 16px;
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #1f2328;
+  }
+  .issue-card .ic-body ul { padding-left: 18px; }
+  .issue-card .ic-body li { margin-bottom: 4px; }
+  .ic-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 20px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    margin-right: 4px; vertical-align: middle;
+  }
+  .ic-tag-err  { background: #fee2e2; color: #991b1b; }
+  .ic-tag-warn { background: #fef9c3; color: #854d0e; }
+  .ic-tag-info { background: #dbeafe; color: #1d4ed8; }
+  .ic-tag-ok   { background: #dcfce7; color: #15803d; }
+
+  /* zero-value detail table */
+  .zero-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
+  .zero-table th {
+    background: linear-gradient(180deg, #eef2ff, #e6eefc); padding: 7px 10px; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: .04em; color: #4338ca;
+    border-bottom: 1px solid #c7d2fe; text-align: left;
+  }
+  .zero-table td { padding: 7px 10px; border-bottom: 1px solid #eef1f8; }
+  .zero-table tr:last-child td { border-bottom: none; }
+  .zero-table tr:hover td { background: #f3f6ff; }
+
+  /* ══════════════════════════════════════════
+     ABOUT DATA — section-specific styles
+  ══════════════════════════════════════════ */
+
+  /* dataset description block */
+  .about-desc {
+    background: linear-gradient(135deg, #ffffff 0%, #f3f6ff 100%);
+    border: 1px solid #dbe4f5;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    box-shadow: 0 4px 16px rgba(59,100,200,0.10);
+  }
+  @media (max-width: 700px) { .about-desc { grid-template-columns: 1fr; } }
+  .about-desc .desc-text { font-size: 13px; color: #1f2328; line-height: 1.7; }
+  .about-desc .desc-text h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #1e1b4b; }
+  .about-desc .desc-text p  { margin-bottom: 8px; }
+  .about-desc .desc-meta    { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .meta-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(90deg, #eef2ff, #e0f2fe);
+    border: 1px solid #c7d8f5;
+    border-radius: 8px; padding: 8px 14px; font-size: 12px;
+  }
+  .meta-chip .mc-label { color: #57606a; flex: 1; }
+  .meta-chip .mc-val   { font-weight: 700; color: #1e1b4b; }
+
+  /* ── data table with fixed 7-row height + scroll ── */
+  .data-table-wrap {
+    border: 1px solid #dbe4f5;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .data-table-scroll {
+    overflow-y: auto;
+    max-height: 252px;   /* 7 rows × 36px each */
+  }
+  .data-table-scroll::-webkit-scrollbar { width: 6px; }
+  .data-table-scroll::-webkit-scrollbar-track { background: #f3f6ff; }
+  .data-table-scroll::-webkit-scrollbar-thumb { background: #a5b4fc; border-radius: 3px; }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .data-table thead th {
+    position: sticky; top: 0; z-index: 2;
+    padding: 9px 12px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em;
+    border-bottom: 2px solid #c7d2fe;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f1f3;
+    vertical-align: middle;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover td { filter: brightness(0.97); }
+
+  /* column type colour tokens */
+  /* unique-id columns  → violet */
+  .col-unique   { background: #f5f3ff; }
+  .th-unique    { background: linear-gradient(180deg, #ede9fe, #ddd6fe); color: #5b21b6; }
+  /* categorical columns → amber */
+  .col-cat      { background: #fffbeb; }
+  .th-cat       { background: linear-gradient(180deg, #fef3c7, #fde68a); color: #92400e; }
+  /* numerical columns  → blue */
+  .col-num      { background: #eff6ff; text-align: right; font-variant-numeric: tabular-nums; }
+  .th-num       { background: linear-gradient(180deg, #dbeafe, #bfdbfe); color: #1d4ed8; text-align: right; }
+
+  /* legend pills */
+  .col-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .col-legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: #57606a;
+  }
+  .col-legend-dot {
+    width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
+  }
+  .dot-unique { background: #ede9fe; border: 1px solid #c4b5fd; }
+  .dot-cat    { background: #fef3c7; border: 1px solid #fcd34d; }
+  .dot-num    { background: #dbeafe; border: 1px solid #93c5fd; }
+
+  /* column dictionary grid */
+  .col-dict {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .col-dict-item {
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 12px;
+    border: 1px solid transparent;
+  }
+  .col-dict-item.cdi-unique { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border-color: #c4b5fd; }
+  .col-dict-item.cdi-cat    { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fcd34d; }
+  .col-dict-item.cdi-num    { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd; }
+  .col-dict-item .cdi-name  { font-weight: 700; margin-bottom: 3px; }
+  .col-dict-item .cdi-type  { font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+                               opacity: .7; margin-bottom: 5px; }
+  .col-dict-item .cdi-desc  { color: #57606a; line-height: 1.5; }
+
+  /* ── grouped navigation + group banners ── */
+  html { scroll-behavior: smooth; }
+  .centre-content { overflow: visible; }            /* page scrolls, not this box (was the highlight bug) */
+  .group-banner, .section-title { scroll-margin-top: 16px; }
+  .nav-link { white-space: normal; padding: 10px 12px; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; }
+  .nav-sub { display: block; font-size: 10.5px; font-weight: 400; opacity: .65; margin-top: 1px; }
+  .nav-link.active .nav-sub { opacity: .85; }
+  .group-banner {
+    margin: 56px 0 4px; padding: 16px 20px; border-radius: 14px; color: #fff;
+    background: var(--grad-header); box-shadow: 0 6px 20px rgba(30,27,75,.25);
+  }
+  .group-banner:first-child, .container > .group-banner:first-of-type { margin-top: 0; }
+  .group-title { font-size: 21px; font-weight: 800; letter-spacing: .01em; }
+  .group-sub { font-size: 12px; color: #d6e8ff; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+
+<!-- ══ HEADER ════════════════════════════════════════════════════════════════ -->
+<div class="header">
+  <h1>🌍 World Happiness Report — Analysis 2015–2019</h1>
+  <p>Analysed with Python (pandas · numpy · matplotlib) &nbsp;|&nbsp; 782 records · 164 countries · 5 years</p>
+</div>
+
+<div class="panels">
+
+  <!-- ══ LEFT NAV ═══════════════════════════════════════════════════════════ -->
+  <nav class="left-nav">
+<div class="nav-brand">🌍 World<br>Happiness<br>2015–2019</div>
+<a class="nav-link active" href="#grp-data" data-target="grp-data">📋 Data<span class="nav-sub">3 sections</span></a>
+<a class="nav-link" href="#grp-explore" data-target="grp-explore">📊 Exploration<span class="nav-sub">6 sections</span></a>
+<a class="nav-link" href="#grp-correlation" data-target="grp-correlation">🔗 Correlation<span class="nav-sub">4 sections</span></a>
+<a class="nav-link" href="#grp-analysis" data-target="grp-analysis">🧮 Analysis<span class="nav-sub">3 sections</span></a>
+<a class="nav-link" href="#grp-insights" data-target="grp-insights">💡 Insights<span class="nav-sub">2 sections</span></a>
+</nav>
+
+  <!-- ══ CENTRE CONTENT ═════════════════════════════════════════════════════ -->
+  <div class="centre-content">
+  <div class="container">
+
+  <!-- ══════════ GROUP: DATA ══════════ -->
+  <div class="group-banner" id="grp-data"><div class="group-title">📋 Data</div><div class="group-sub">About the data · Data cleaning · Methodology</div></div>
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 1 — ABOUT DATA
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-about">📋 About Data</div>
+
+  <!-- description + quick facts -->
+  <div class="about-desc">
+    <div class="desc-text">
+      <h2>World Happiness Report 2015–2019</h2>
+      <p>This dataset is sourced from the annual <strong>World Happiness Report</strong>, a UN-affiliated survey that ranks 150+ countries by self-reported life satisfaction. Respondents rate their own happiness on a 0–10 scale (the Cantril Ladder). The score is then decomposed into six contributing factors.</p>
+      <p>Five separate CSV files (one per year) were loaded, normalised, and merged into a single clean table of <strong>782 records</strong> spanning <strong>164 unique countries</strong>. Column schemas varied across years; all were aligned programmatically in Python before analysis. Region is filled for all years; Macedonia (2015–18) and North Macedonia (2019) were merged as one country.</p>
+      <p style="color:#57606a;font-size:12px;">Source: Kaggle / World Happiness Report &nbsp;·&nbsp; Processed with pandas &amp; numpy</p>
+    </div>
+    <div class="desc-meta">
+      <div class="meta-chip"><span class="mc-label">Total rows</span><span class="mc-val">782</span></div>
+      <div class="meta-chip"><span class="mc-label">Total columns</span><span class="mc-val">11</span></div>
+      <div class="meta-chip"><span class="mc-label">Years covered</span><span class="mc-val">2015 – 2019</span></div>
+      <div class="meta-chip"><span class="mc-label">Unique countries</span><span class="mc-val">164</span></div>
+      <div class="meta-chip"><span class="mc-label">Missing values</span><span class="mc-val">1 (UAE Corruption 2018)</span></div>
+      <div class="meta-chip"><span class="mc-label">Score range</span><span class="mc-val">2.693 – 7.769</span></div>
+    </div>
+  </div>
+
+  <!-- data table -->
+  <div class="card">
+    <h3>Sample Data — first 30 rows (7 visible, scroll for more)</h3>
+
+    <!-- legend -->
+    <div class="col-legend">
+      <div class="col-legend-item"><div class="col-legend-dot dot-unique"></div> Unique / Identifier</div>
+      <div class="col-legend-item"><div class="col-legend-dot dot-cat"></div> Categorical</div>
+      <div class="col-legend-item"><div class="col-legend-dot dot-num"></div> Numerical</div>
+    </div>
+
+    <div class="data-table-wrap">
+      <div style="overflow-x:auto;">
+        <div class="data-table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="th-unique">Country</th>
+                <th class="th-cat">Region</th>
+                <th class="th-num">Year</th>
+                <th class="th-num">Rank</th>
+                <th class="th-num">Score</th>
+                <th class="th-num">GDP</th>
+                <th class="th-num">Social Support</th>
+                <th class="th-num">Health</th>
+                <th class="th-num">Freedom</th>
+                <th class="th-num">Generosity</th>
+                <th class="th-num">Corruption</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-unique">Switzerland</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">1</td><td class="col-num">7.587</td><td class="col-num">1.397</td><td class="col-num">1.350</td><td class="col-num">0.941</td><td class="col-num">0.666</td><td class="col-num">0.297</td><td class="col-num">0.420</td></tr>
+              <tr><td class="col-unique">Iceland</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">2</td><td class="col-num">7.561</td><td class="col-num">1.302</td><td class="col-num">1.402</td><td class="col-num">0.948</td><td class="col-num">0.629</td><td class="col-num">0.436</td><td class="col-num">0.141</td></tr>
+              <tr><td class="col-unique">Denmark</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">3</td><td class="col-num">7.527</td><td class="col-num">1.325</td><td class="col-num">1.361</td><td class="col-num">0.875</td><td class="col-num">0.649</td><td class="col-num">0.341</td><td class="col-num">0.484</td></tr>
+              <tr><td class="col-unique">Norway</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">4</td><td class="col-num">7.522</td><td class="col-num">1.459</td><td class="col-num">1.331</td><td class="col-num">0.885</td><td class="col-num">0.670</td><td class="col-num">0.347</td><td class="col-num">0.365</td></tr>
+              <tr><td class="col-unique">Canada</td><td class="col-cat">North America</td><td class="col-num">2015</td><td class="col-num">5</td><td class="col-num">7.427</td><td class="col-num">1.326</td><td class="col-num">1.323</td><td class="col-num">0.906</td><td class="col-num">0.633</td><td class="col-num">0.458</td><td class="col-num">0.330</td></tr>
+              <tr><td class="col-unique">Finland</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">6</td><td class="col-num">7.406</td><td class="col-num">1.290</td><td class="col-num">1.318</td><td class="col-num">0.889</td><td class="col-num">0.642</td><td class="col-num">0.234</td><td class="col-num">0.414</td></tr>
+              <tr><td class="col-unique">Netherlands</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">7</td><td class="col-num">7.378</td><td class="col-num">1.329</td><td class="col-num">1.280</td><td class="col-num">0.893</td><td class="col-num">0.616</td><td class="col-num">0.476</td><td class="col-num">0.318</td></tr>
+              <tr><td class="col-unique">Sweden</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">8</td><td class="col-num">7.364</td><td class="col-num">1.332</td><td class="col-num">1.289</td><td class="col-num">0.911</td><td class="col-num">0.660</td><td class="col-num">0.363</td><td class="col-num">0.438</td></tr>
+              <tr><td class="col-unique">New Zealand</td><td class="col-cat">Australia and New Zealand</td><td class="col-num">2015</td><td class="col-num">9</td><td class="col-num">7.286</td><td class="col-num">1.250</td><td class="col-num">1.320</td><td class="col-num">0.908</td><td class="col-num">0.639</td><td class="col-num">0.475</td><td class="col-num">0.429</td></tr>
+              <tr><td class="col-unique">Australia</td><td class="col-cat">Australia and New Zealand</td><td class="col-num">2015</td><td class="col-num">10</td><td class="col-num">7.284</td><td class="col-num">1.334</td><td class="col-num">1.309</td><td class="col-num">0.932</td><td class="col-num">0.651</td><td class="col-num">0.436</td><td class="col-num">0.356</td></tr>
+              <tr><td class="col-unique">Israel</td><td class="col-cat">Middle East and Northern Africa</td><td class="col-num">2015</td><td class="col-num">11</td><td class="col-num">7.278</td><td class="col-num">1.229</td><td class="col-num">1.224</td><td class="col-num">0.914</td><td class="col-num">0.413</td><td class="col-num">0.332</td><td class="col-num">0.078</td></tr>
+              <tr><td class="col-unique">Costa Rica</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">12</td><td class="col-num">7.226</td><td class="col-num">0.956</td><td class="col-num">1.238</td><td class="col-num">0.860</td><td class="col-num">0.634</td><td class="col-num">0.255</td><td class="col-num">0.106</td></tr>
+              <tr><td class="col-unique">Austria</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">13</td><td class="col-num">7.200</td><td class="col-num">1.337</td><td class="col-num">1.297</td><td class="col-num">0.890</td><td class="col-num">0.624</td><td class="col-num">0.331</td><td class="col-num">0.187</td></tr>
+              <tr><td class="col-unique">Mexico</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">14</td><td class="col-num">7.187</td><td class="col-num">1.021</td><td class="col-num">0.915</td><td class="col-num">0.814</td><td class="col-num">0.482</td><td class="col-num">0.141</td><td class="col-num">0.213</td></tr>
+              <tr><td class="col-unique">United States</td><td class="col-cat">North America</td><td class="col-num">2015</td><td class="col-num">15</td><td class="col-num">7.119</td><td class="col-num">1.395</td><td class="col-num">1.247</td><td class="col-num">0.862</td><td class="col-num">0.546</td><td class="col-num">0.401</td><td class="col-num">0.159</td></tr>
+              <tr><td class="col-unique">Brazil</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">16</td><td class="col-num">6.983</td><td class="col-num">0.981</td><td class="col-num">1.233</td><td class="col-num">0.697</td><td class="col-num">0.490</td><td class="col-num">0.146</td><td class="col-num">0.175</td></tr>
+              <tr><td class="col-unique">Luxembourg</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">17</td><td class="col-num">6.946</td><td class="col-num">1.564</td><td class="col-num">1.220</td><td class="col-num">0.919</td><td class="col-num">0.616</td><td class="col-num">0.280</td><td class="col-num">0.378</td></tr>
+              <tr><td class="col-unique">Ireland</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">18</td><td class="col-num">6.940</td><td class="col-num">1.336</td><td class="col-num">1.369</td><td class="col-num">0.895</td><td class="col-num">0.618</td><td class="col-num">0.459</td><td class="col-num">0.287</td></tr>
+              <tr><td class="col-unique">Belgium</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">19</td><td class="col-num">6.937</td><td class="col-num">1.308</td><td class="col-num">1.286</td><td class="col-num">0.897</td><td class="col-num">0.584</td><td class="col-num">0.222</td><td class="col-num">0.225</td></tr>
+              <tr><td class="col-unique">United Arab Emirates</td><td class="col-cat">Middle East and Northern Africa</td><td class="col-num">2015</td><td class="col-num">20</td><td class="col-num">6.901</td><td class="col-num">1.427</td><td class="col-num">1.126</td><td class="col-num">0.809</td><td class="col-num">0.642</td><td class="col-num">0.264</td><td class="col-num">0.386</td></tr>
+              <tr><td class="col-unique">United Kingdom</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">21</td><td class="col-num">6.867</td><td class="col-num">1.266</td><td class="col-num">1.285</td><td class="col-num">0.909</td><td class="col-num">0.596</td><td class="col-num">0.519</td><td class="col-num">0.321</td></tr>
+              <tr><td class="col-unique">Oman</td><td class="col-cat">Middle East and Northern Africa</td><td class="col-num">2015</td><td class="col-num">22</td><td class="col-num">6.853</td><td class="col-num">1.360</td><td class="col-num">1.082</td><td class="col-num">0.763</td><td class="col-num">0.633</td><td class="col-num">0.215</td><td class="col-num">0.325</td></tr>
+              <tr><td class="col-unique">Venezuela</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">23</td><td class="col-num">6.810</td><td class="col-num">1.044</td><td class="col-num">1.256</td><td class="col-num">0.721</td><td class="col-num">0.429</td><td class="col-num">0.058</td><td class="col-num">0.111</td></tr>
+              <tr><td class="col-unique">Singapore</td><td class="col-cat">Southeastern Asia</td><td class="col-num">2015</td><td class="col-num">24</td><td class="col-num">6.798</td><td class="col-num">1.522</td><td class="col-num">1.020</td><td class="col-num">1.025</td><td class="col-num">0.543</td><td class="col-num">0.311</td><td class="col-num">0.492</td></tr>
+              <tr><td class="col-unique">Panama</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">25</td><td class="col-num">6.786</td><td class="col-num">1.064</td><td class="col-num">1.198</td><td class="col-num">0.797</td><td class="col-num">0.542</td><td class="col-num">0.244</td><td class="col-num">0.093</td></tr>
+              <tr><td class="col-unique">Germany</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">26</td><td class="col-num">6.750</td><td class="col-num">1.328</td><td class="col-num">1.299</td><td class="col-num">0.892</td><td class="col-num">0.615</td><td class="col-num">0.282</td><td class="col-num">0.218</td></tr>
+              <tr><td class="col-unique">Chile</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">27</td><td class="col-num">6.670</td><td class="col-num">1.107</td><td class="col-num">1.124</td><td class="col-num">0.859</td><td class="col-num">0.441</td><td class="col-num">0.334</td><td class="col-num">0.129</td></tr>
+              <tr><td class="col-unique">Qatar</td><td class="col-cat">Middle East and Northern Africa</td><td class="col-num">2015</td><td class="col-num">28</td><td class="col-num">6.611</td><td class="col-num">1.690</td><td class="col-num">1.079</td><td class="col-num">0.797</td><td class="col-num">0.640</td><td class="col-num">0.326</td><td class="col-num">0.522</td></tr>
+              <tr><td class="col-unique">France</td><td class="col-cat">Western Europe</td><td class="col-num">2015</td><td class="col-num">29</td><td class="col-num">6.575</td><td class="col-num">1.278</td><td class="col-num">1.260</td><td class="col-num">0.946</td><td class="col-num">0.550</td><td class="col-num">0.123</td><td class="col-num">0.206</td></tr>
+              <tr><td class="col-unique">Argentina</td><td class="col-cat">Latin America and Caribbean</td><td class="col-num">2015</td><td class="col-num">30</td><td class="col-num">6.574</td><td class="col-num">1.054</td><td class="col-num">1.248</td><td class="col-num">0.787</td><td class="col-num">0.450</td><td class="col-num">0.115</td><td class="col-num">0.085</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- column dictionary -->
+    <div class="col-dict">
+      <div class="col-dict-item cdi-unique">
+        <div class="cdi-name">Country</div>
+        <div class="cdi-type">Unique / Identifier</div>
+        <div class="cdi-desc">Name of the surveyed country. Acts as the primary identifier for each record.</div>
+      </div>
+      <div class="col-dict-item cdi-cat">
+        <div class="cdi-name">Region</div>
+        <div class="cdi-type">Categorical</div>
+        <div class="cdi-desc">World region the country belongs to (e.g. Western Europe, Sub-Saharan Africa). Filled for all years from 2015/16 map + 9 manual additions.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Year</div>
+        <div class="cdi-type">Numerical (discrete)</div>
+        <div class="cdi-desc">Survey year (2015–2019). Added during data merging to track changes over time.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Rank</div>
+        <div class="cdi-type">Numerical (ordinal)</div>
+        <div class="cdi-desc">Country's global happiness rank that year. Rank 1 = happiest country in the survey.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Score</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">Overall Cantril Ladder happiness score (0–10). The primary target variable for analysis.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">GDP</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">GDP per capita contribution to the happiness score (log-normalised). Higher = wealthier country.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Social Support</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">Perceived availability of social support — having someone to count on in times of trouble.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Health</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">Healthy life expectancy at birth, normalised to a happiness contribution score.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Freedom</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">Satisfaction with freedom to make life choices — a measure of personal autonomy.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Generosity</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">Residual of regressing donations on GDP. Reflects charitable giving beyond what income predicts.</div>
+      </div>
+      <div class="col-dict-item cdi-num">
+        <div class="cdi-name">Corruption</div>
+        <div class="cdi-type">Numerical (continuous)</div>
+        <div class="cdi-desc">Perceived absence of corruption in government and business. Higher = less perceived corruption.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 2 — DATA CLEANING
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-cleaning">🧹 Data Cleaning</div>
+
+  <!-- cleaning summary banner -->
+  <div class="clean-banner">
+    <div class="clean-kpi">
+      <span class="ck-label">Issue Types Found</span>
+      <span class="ck-val ck-amber">5</span>
+      <span class="ck-sub">distinct issue categories</span>
+    </div>
+    <div class="clean-kpi">
+      <span class="ck-label">Rows Dropped</span>
+      <span class="ck-val ck-green">0</span>
+      <span class="ck-sub">all 782 rows retained</span>
+    </div>
+    <div class="clean-kpi">
+      <span class="ck-label">Null Values</span>
+      <span class="ck-val ck-amber">1</span>
+      <span class="ck-sub">UAE corruption 2018</span>
+    </div>
+    <div class="clean-kpi">
+      <span class="ck-label">Zero Values</span>
+      <span class="ck-val ck-amber">31</span>
+      <span class="ck-sub">across factor columns</span>
+    </div>
+    <div class="clean-kpi">
+      <span class="ck-label">Duplicate Rows</span>
+      <span class="ck-val ck-green">0</span>
+      <span class="ck-sub">no duplicates found</span>
+    </div>
+    <div class="clean-kpi">
+      <span class="ck-label">Country Names Fixed</span>
+      <span class="ck-val ck-blue">5</span>
+      <span class="ck-sub">spelling variants unified</span>
+    </div>
+    <div class="clean-kpi">
+      <span class="ck-label">Columns Dropped</span>
+      <span class="ck-val ck-blue">7</span>
+      <span class="ck-sub">non-analytical columns</span>
+    </div>
+  </div>
+
+  <!-- ISSUE 1 — Inconsistent schemas -->
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Issue 1 of 5 &nbsp;—&nbsp; Inconsistent Column Schemas Across Years</h3>
+    <div class="issue-grid">
+      <div class="issue-card">
+        <div class="ic-head ic-head-problem">⚠ Before Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li><span class="ic-tag ic-tag-err">Error</span> Each year used different column names for the same concept: <code>Economy (GDP per Capita)</code> (2015–16) vs <code>Economy..GDP.per.Capita.</code> (2017) vs <code>GDP per capita</code> (2018–19)</li>
+            <li><span class="ic-tag ic-tag-err">Error</span> Country column named <code>Country</code> in 2015–17 but <code>Country or region</code> in 2018–19</li>
+            <li><span class="ic-tag ic-tag-err">Error</span> Column counts varied: 9 cols (2018–19), 12 cols (2015, 2017), 13 cols (2016)</li>
+            <li><span class="ic-tag ic-tag-warn">Warning</span> 2017 used dot-notation: <code>Happiness.Score</code>, <code>Health..Life.Expectancy.</code></li>
+            <li><span class="ic-tag ic-tag-info">Info</span> Region column present in 2015–16 only; absent in 2017–19</li>
+          </ul>
+        </div>
+      </div>
+      <div class="issue-card">
+        <div class="ic-head ic-head-fix">✔ After Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li>Python <code>rename()</code> map applied to every file — all variants mapped to 11 unified column names</li>
+            <li>Final unified columns: <code>Country, Region, Year, Rank, Score, GDP, Social_Support, Health, Freedom, Generosity, Corruption</code></li>
+            <li>All 5 DataFrames safely concatenated into one 782-row table with <code>pd.concat()</code></li>
+            <li>Region retained where available; left as <code>NaN</code> for 2017–19 (not used in numeric analysis)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 2 — Non-analytical columns dropped -->
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Issue 2 of 5 &nbsp;—&nbsp; Non-Analytical Columns Removed</h3>
+    <div class="issue-grid">
+      <div class="issue-card">
+        <div class="ic-head ic-head-problem">⚠ Before Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li><span class="ic-tag ic-tag-info">Info</span> <strong>2015:</strong> <code>Standard Error</code>, <code>Dystopia Residual</code></li>
+            <li><span class="ic-tag ic-tag-info">Info</span> <strong>2016:</strong> <code>Lower Confidence Interval</code>, <code>Upper Confidence Interval</code>, <code>Dystopia Residual</code></li>
+            <li><span class="ic-tag ic-tag-info">Info</span> <strong>2017:</strong> <code>Whisker.high</code>, <code>Whisker.low</code>, <code>Dystopia.Residual</code></li>
+            <li>Total of <strong>7 auxiliary columns</strong> present across years with no equivalent in 2018–19</li>
+          </ul>
+        </div>
+      </div>
+      <div class="issue-card">
+        <div class="ic-head ic-head-fix">✔ After Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li>All 7 auxiliary columns dropped during column selection — only the 11 analytical columns kept per file</li>
+            <li>No data loss: these columns contain model decomposition residuals (Dystopia) and confidence bounds — not needed for factor analysis</li>
+            <li>Schema now consistent across all 5 years</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 3 — 1 Null value -->
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Issue 3 of 5 &nbsp;—&nbsp; 1 Missing Value (Null)</h3>
+    <div class="issue-grid">
+      <div class="issue-card">
+        <div class="ic-head ic-head-problem">⚠ Before Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li><span class="ic-tag ic-tag-warn">Warning</span> <strong>United Arab Emirates, 2018</strong> — <code>Perceptions of Corruption</code> is <code>NaN</code></li>
+            <li>Only 1 null in the entire dataset of 782 × 11 = 8,602 cells (&lt; 0.012%)</li>
+            <li>The country's overall Score (6.774) and all other 8 factor values are present and valid</li>
+          </ul>
+        </div>
+      </div>
+      <div class="issue-card">
+        <div class="ic-head ic-head-fix">✔ After Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li>Row <strong>retained</strong> — dropping it would remove all UAE 2018 data, not just the one missing cell</li>
+            <li><code>pd.to_numeric(errors='coerce')</code> handled the null cleanly — it remains <code>NaN</code> in the merged table</li>
+            <li>Correlation calculations automatically exclude this row (781 rows for Corruption vs 782 for other columns)</li>
+            <li>No imputation applied — fabricating a value would introduce bias into an already-published survey</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 4 — Zero values -->
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Issue 4 of 5 &nbsp;—&nbsp; 31 Zero Values in Factor Columns</h3>
+    <div class="issue-grid">
+      <div class="issue-card">
+        <div class="ic-head ic-head-problem">⚠ Before Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li><span class="ic-tag ic-tag-warn">Warning</span> 31 cells across factor columns contain <code>0.000</code></li>
+            <li>Affected columns: GDP, Social_Support, Health, Freedom, Generosity, Corruption</li>
+          </ul>
+          <table class="zero-table">
+            <thead><tr><th>Year(s)</th><th>Country</th><th>Column with zero</th></tr></thead>
+            <tbody>
+              <tr><td>2015</td><td>Indonesia</td><td>Corruption</td></tr>
+              <tr><td>2015–19</td><td>Greece</td><td>Generosity (all 5 years)</td></tr>
+              <tr><td>2015–18</td><td>Somalia</td><td>GDP</td></tr>
+              <tr><td>2015–19</td><td>Central African Rep.</td><td>GDP / Social Support</td></tr>
+              <tr><td>2015–19</td><td>Sierra Leone</td><td>Health</td></tr>
+              <tr><td>2015–19</td><td>Angola / Sudan</td><td>Freedom</td></tr>
+              <tr><td>2015–18</td><td>Bosnia &amp; Herzegovina</td><td>Corruption</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="issue-card">
+        <div class="ic-head ic-head-fix">✔ After Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li><strong>Retained as valid data</strong> — zeros in WHR methodology mean the factor contributes 0 to the happiness score, not that data is missing</li>
+            <li>Greece's Generosity being 0 is consistent across all 5 years — a confirmed survey finding, not an error</li>
+            <li>Somalia GDP = 0 is consistent with its known status as one of the world's poorest economies</li>
+            <li>Replacing zeros with <code>NaN</code> or column means would distort the actual survey findings</li>
+            <li>No change made — zeros preserved exactly as published</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 5 — Country name inconsistencies -->
+  <div class="card" style="margin-bottom:24px;">
+    <h3>Issue 5 of 5 &nbsp;—&nbsp; Country Name Spelling Inconsistencies</h3>
+    <div class="issue-grid">
+      <div class="issue-card">
+        <div class="ic-head ic-head-problem">⚠ Before Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li><span class="ic-tag ic-tag-err">Error</span> Same country referred to by different names across years — prevents accurate multi-year grouping</li>
+          </ul>
+          <table class="zero-table" style="margin-top:10px;">
+            <thead><tr><th>Raw name(s) in source</th><th>Year(s)</th></tr></thead>
+            <tbody>
+              <tr><td><code>Taiwan Province of China</code></td><td>2017 only</td></tr>
+              <tr><td><code>Hong Kong S.A.R., China</code></td><td>2017 only</td></tr>
+              <tr><td><code>Trinidad &amp; Tobago</code></td><td>2018–19</td></tr>
+              <tr><td><code>Somaliland region</code> / <code>Somaliland Region</code></td><td>2015, 2016</td></tr>
+              <tr><td><code>North Cyprus</code> / <code>Northern Cyprus</code></td><td>mixed years</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="issue-card">
+        <div class="ic-head ic-head-fix">✔ After Cleaning</div>
+        <div class="ic-body">
+          <ul>
+            <li>Python <code>Series.replace()</code> applied with a standardisation dictionary after merging</li>
+            <li><code>Taiwan Province of China</code> → <code>Taiwan</code></li>
+            <li><code>Hong Kong S.A.R., China</code> → <code>Hong Kong</code></li>
+            <li><code>Trinidad &amp; Tobago</code> → <code>Trinidad and Tobago</code></li>
+            <li><code>Somaliland region / Region</code> → <code>Somaliland</code></li>
+            <li>These 5 fixes ensure consistent grouping in 5-year average rankings and trend analysis</li>
+            <li>Note: <code>Macedonia</code> (2015–18) vs <code>North Macedonia</code> (2019) reflects the official UN name change — both retained as historically accurate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- cleaning outcome summary -->
+  <div class="insight" style="margin-bottom:32px;">
+    <strong>Final cleaned dataset:</strong> 782 rows × 11 columns &nbsp;·&nbsp;
+    0 rows dropped &nbsp;·&nbsp;
+    1 null retained (Corruption, UAE 2018) &nbsp;·&nbsp;
+    31 zeros retained as valid WHR data &nbsp;·&nbsp;
+    7 auxiliary columns removed &nbsp;·&nbsp;
+    5 country names standardised &nbsp;·&nbsp;
+    All 5 year-schemas normalised to a single unified structure.
+  </div>
+
+
+
+  <!-- ══ METHODOLOGY ════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-methodology">🛠 Methodology</div>
+  <div class="card">
+    <table class="stats-table">
+      <thead><tr><th>Step</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Data Source</td><td>World Happiness Report CSV files, 2015–2019 (Kaggle / WHR)</td></tr>
+        <tr><td>Language</td><td>Python 3 — pandas, numpy, matplotlib</td></tr>
+        <tr><td>Loading</td><td>All 5 CSVs loaded independently; schemas normalised programmatically due to inconsistent column names across years</td></tr>
+        <tr><td>Cleaning</td><td>Column names unified, numeric coercion applied, country names standardised, 0 rows dropped (no nulls in Score)</td></tr>
+        <tr><td>Statistics</td><td>Descriptive stats via <code>df.describe()</code>; Pearson correlation via <code>df.corr()</code> on 2019 data</td></tr>
+        <tr><td>Charts</td><td>7 matplotlib charts saved as PNG: trend line, top/bottom bar charts, heatmap, scatter, factor bar, histogram</td></tr>
+        <tr><td>Output</td><td>All results persisted to <code>output/summary.json</code>; HTML reads static assets only</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ══════════ GROUP: EXPLORATION ══════════ -->
+  <div class="group-banner" id="grp-explore"><div class="group-title">📊 Exploration</div><div class="group-sub">Overview · Distribution · Descriptives · Year averages · Trend · Factors · Rankings</div></div>
+  <!-- ══ KPI TILES ═══════════════════════════════════════════════════════════ -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">Total Records</div>
+      <div class="value">782</div>
+      <div class="sub">0 rows dropped after cleaning</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Countries Covered</div>
+      <div class="value">164</div>
+      <div class="sub">Across 5 survey years</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Global Mean Score</div>
+      <div class="value">5.379</div>
+      <div class="sub">Scale 0 – 10</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Highest Score</div>
+      <div class="value">7.769</div>
+      <div class="sub">Finland, 2019</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Lowest Score</div>
+      <div class="value">2.693</div>
+      <div class="sub">Central African Republic, 2017</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Score Std Dev</div>
+      <div class="value">1.127</div>
+      <div class="sub">Wide global inequality</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 3 — DATA DISTRIBUTION
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-distribution">📊 Data Distribution</div>
+
+  <p style="font-size:13px;color:#57606a;margin-bottom:20px;">
+    Understanding how each factor's values are spread helps us know whether columns are balanced, skewed, or contain outliers — before drawing any conclusions from them.
+    Each factor was analysed using a <strong>histogram</strong> (frequency shape + KDE curve) and a <strong>boxplot</strong> (spread, median, outliers). Skewness and kurtosis were also computed to describe shape precisely.
+  </p>
+
+  <!-- distribution stat chips -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px;">
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">Happiness Score</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>5.379</strong> · Std <strong>1.127</strong><br>
+        Skew <strong style="color:#3b82d4;">0.04</strong> → <span style="background:#dbeafe;color:#1d4ed8;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Symmetric</span><br>
+        Kurtosis <strong>−0.76</strong> (platykurtic — flat tails)
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">GDP per Capita</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>0.916</strong> · Std <strong>0.407</strong><br>
+        Skew <strong style="color:#3b82d4;">−0.32</strong> → <span style="background:#dbeafe;color:#1d4ed8;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Symmetric</span><br>
+        Kurtosis <strong>−0.69</strong> (flatter than normal)
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">Social Support</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>1.078</strong> · Std <strong>0.330</strong><br>
+        Skew <strong style="color:#7c5cd8;">−0.69</strong> → <span style="background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Left-skewed</span><br>
+        Kurtosis <strong>0.16</strong> (near-normal tails)
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">Health (Life Expectancy)</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>0.612</strong> · Std <strong>0.248</strong><br>
+        Skew <strong style="color:#7c5cd8;">−0.50</strong> → <span style="background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Left-skewed</span><br>
+        Kurtosis <strong>−0.49</strong> (slightly flat)
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">Freedom</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>0.411</strong> · Std <strong>0.153</strong><br>
+        Skew <strong style="color:#7c5cd8;">−0.52</strong> → <span style="background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Left-skewed</span><br>
+        Kurtosis <strong>−0.31</strong> (slightly flat)
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">Generosity</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>0.219</strong> · Std <strong>0.122</strong><br>
+        Skew <strong style="color:#ef4444;">+1.04</strong> → <span style="background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Right-skewed</span><br>
+        Kurtosis <strong>2.02</strong> (heavy tail — outliers)
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;padding:14px 16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#57606a;margin-bottom:6px;">Corruption (Low)</div>
+      <div style="font-size:13px;line-height:1.6;">
+        Mean <strong>0.125</strong> · Std <strong>0.106</strong><br>
+        Skew <strong style="color:#ef4444;">+1.52</strong> → <span style="background:#fee2e2;color:#991b1b;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Right-skewed</span><br>
+        Kurtosis <strong>1.88</strong> (heavy tail — outliers)
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Histogram grid -->
+  <div class="card">
+    <h3>Histograms with KDE Curve — All 7 Factors</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">Red line = Mean · Green dashed = Median · Black dashed curve = KDE (smoothed density)</p>
+    <img class="chart-img" src="dist_histograms_grid.png" alt="Histograms"/>
+    <div class="insight" style="margin-top:16px;margin-bottom:0;">
+      <strong>Reading the histograms:</strong> Score and GDP show a broad, bell-shaped spread — most countries cluster near the middle.
+      Generosity and Corruption are heavily right-skewed with a long tail — most countries score low but a few score very high.
+      Social Support, Health, and Freedom lean left — most countries score above their averages.
+    </div>
+  </div>
+
+  <!-- Boxplot all factors -->
+  <div class="card">
+    <h3>Boxplot — All Factors Side-by-Side</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">Box = interquartile range (25th–75th %ile) · Line = median · Whiskers = 1.5× IQR · Dots = outliers</p>
+    <img class="chart-img" src="dist_boxplots_all.png" alt="Boxplots all factors"/>
+    <div class="insight" style="margin-top:16px;margin-bottom:0;">
+      <strong>Key boxplot observations:</strong> Score has the widest absolute spread (IQR ≈ 1.68) — confirming large inequality across nations.
+      Corruption and Generosity boxes are very compact near zero, but their outlier dots extend far right — a few countries score dramatically higher.
+      Social Support has the least spread relative to its mean, indicating more global consistency in perceived social ties.
+    </div>
+  </div>
+
+  <!-- Boxplot by year -->
+  <div class="card">
+    <h3>Happiness Score Distribution by Year — Boxplot</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">Each box shows the spread of happiness scores across all countries for that year.</p>
+    <img class="chart-img" src="dist_score_by_year_box.png" alt="Score by year boxplot"/>
+    <div class="insight" style="margin-top:16px;margin-bottom:0;">
+      <strong>Year-over-year shape:</strong> The global distribution of happiness scores is remarkably stable across all 5 years — the median and IQR barely move.
+      This tells us inequality between countries is persistent: the same group of nations tends to rank top and bottom year after year.
+    </div>
+  </div>
+
+  <!-- Skewness + Kurtosis -->
+  <div class="card">
+    <h3>Distribution Shape — Skewness &amp; Kurtosis</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">
+      <strong>Skewness:</strong> 0 = perfectly symmetric · positive = tail to the right · negative = tail to the left · |value| &gt; 0.5 = notable skew.<br>
+      <strong>Kurtosis:</strong> 0 = normal · positive = heavier tails / more outlier-prone · negative = flatter distribution.
+    </p>
+    <img class="chart-img" src="dist_skew_kurt.png" alt="Skewness and Kurtosis"/>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+      <div class="insight" style="margin-bottom:0;">
+        <strong>Skewness findings:</strong> Score (+0.04) and GDP (−0.32) are both symmetric — safe to use mean as the representative measure.
+        Generosity (+1.04) and Corruption (+1.52) are significantly right-skewed — median is more reliable than mean for these two columns.
+      </div>
+      <div class="insight" style="margin-bottom:0;">
+        <strong>Kurtosis findings:</strong> Generosity (2.02) and Corruption (1.88) have high kurtosis — they have heavier tails, meaning extreme high values exist for a few countries.
+        Score (−0.76) is platykurtic — scores are spread across the range rather than concentrated at any single value.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DESCRIPTIVE STATS TABLE ═══════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-desc-stats">📊 Descriptive Statistics (All Years)</div>
+  <div class="card">
+    <h3>Summary Statistics by Factor — Python <code>describe()</code> output</h3>
+    <div style="overflow-x:auto;">
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>Statistic</th>
+          <th class="num">Score</th>
+          <th class="num">GDP</th>
+          <th class="num">Social Support</th>
+          <th class="num">Health</th>
+          <th class="num">Freedom</th>
+          <th class="num">Generosity</th>
+          <th class="num">Corruption</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Count</td><td class="num">782</td><td class="num">782</td><td class="num">782</td><td class="num">782</td><td class="num">782</td><td class="num">782</td><td class="num">781</td></tr>
+        <tr><td>Mean</td><td class="num">5.379</td><td class="num">0.916</td><td class="num">1.078</td><td class="num">0.612</td><td class="num">0.411</td><td class="num">0.219</td><td class="num">0.125</td></tr>
+        <tr><td>Std Dev</td><td class="num">1.127</td><td class="num">0.407</td><td class="num">0.330</td><td class="num">0.248</td><td class="num">0.153</td><td class="num">0.122</td><td class="num">0.106</td></tr>
+        <tr><td>Min</td><td class="num">2.693</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+        <tr><td>25th %ile</td><td class="num">4.510</td><td class="num">0.606</td><td class="num">0.869</td><td class="num">0.440</td><td class="num">0.310</td><td class="num">0.130</td><td class="num">0.054</td></tr>
+        <tr><td>Median</td><td class="num">5.322</td><td class="num">0.982</td><td class="num">1.125</td><td class="num">0.647</td><td class="num">0.431</td><td class="num">0.202</td><td class="num">0.091</td></tr>
+        <tr><td>75th %ile</td><td class="num">6.190</td><td class="num">1.236</td><td class="num">1.327</td><td class="num">0.808</td><td class="num">0.531</td><td class="num">0.279</td><td class="num">0.156</td></tr>
+        <tr><td>Max</td><td class="num">7.769</td><td class="num">2.096</td><td class="num">1.644</td><td class="num">1.141</td><td class="num">0.724</td><td class="num">0.838</td><td class="num">0.552</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ══ YEARLY AVERAGES TABLE ══════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-yearly">📅 Year-by-Year Factor Averages</div>
+  <div class="card">
+    <div style="overflow-x:auto;">
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th class="num">Score</th>
+          <th class="num">GDP</th>
+          <th class="num">Social Support</th>
+          <th class="num">Health</th>
+          <th class="num">Freedom</th>
+          <th class="num">Generosity</th>
+          <th class="num">Corruption</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2015</td><td class="num">5.376</td><td class="num">0.846</td><td class="num">0.991</td><td class="num">0.630</td><td class="num">0.429</td><td class="num">0.237</td><td class="num">0.143</td></tr>
+        <tr><td>2016</td><td class="num">5.382</td><td class="num">0.954</td><td class="num">0.794</td><td class="num">0.558</td><td class="num">0.371</td><td class="num">0.243</td><td class="num">0.138</td></tr>
+        <tr><td>2017</td><td class="num">5.354</td><td class="num">0.985</td><td class="num">1.189</td><td class="num">0.551</td><td class="num">0.409</td><td class="num">0.247</td><td class="num">0.123</td></tr>
+        <tr><td>2018</td><td class="num">5.376</td><td class="num">0.891</td><td class="num">1.213</td><td class="num">0.597</td><td class="num">0.455</td><td class="num">0.181</td><td class="num">0.112</td></tr>
+        <tr><td>2019</td><td class="num">5.407</td><td class="num">0.905</td><td class="num">1.209</td><td class="num">0.725</td><td class="num">0.393</td><td class="num">0.185</td><td class="num">0.111</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ══ YEARLY TREND ═════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-trend">📈 Global Trend (2015–2019)</div>
+  <div class="card">
+    <h3>Average Happiness Score by Year</h3>
+    <img class="chart-img" src="chart_yearly_trend.png" alt="Yearly Trend"/>
+    <div style="margin-top:20px;">
+      <div class="trend-row"><span class="trend-year">2015</span><div class="trend-bar-wrap"><div class="trend-bar" style="width:69.4%"></div></div><span class="trend-val">5.376</span></div>
+      <div class="trend-row"><span class="trend-year">2016</span><div class="trend-bar-wrap"><div class="trend-bar" style="width:69.5%"></div></div><span class="trend-val">5.382</span></div>
+      <div class="trend-row"><span class="trend-year">2017</span><div class="trend-bar-wrap"><div class="trend-bar" style="width:69.1%"></div></div><span class="trend-val">5.354</span></div>
+      <div class="trend-row"><span class="trend-year">2018</span><div class="trend-bar-wrap"><div class="trend-bar" style="width:69.4%"></div></div><span class="trend-val">5.376</span></div>
+      <div class="trend-row"><span class="trend-year">2019</span><div class="trend-bar-wrap"><div class="trend-bar" style="width:69.7%"></div></div><span class="trend-val">5.407</span></div>
+    </div>
+  </div>
+
+  <!-- ══ FACTOR CONTRIBUTION ═══════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-factors">⚖️ Factor Contributions &amp; Score Distribution</div>
+  <div class="two-col">
+
+    <div class="card">
+      <h3>Average Factor Contribution (2019)</h3>
+      <img class="chart-img" src="chart_factor_contribution.png" alt="Factor Contribution"/>
+    </div>
+
+    <div class="card">
+      <h3>Happiness Score Distribution (2015–2019)</h3>
+      <img class="chart-img" src="chart_distribution.png" alt="Score Distribution"/>
+      <p style="font-size:13px;color:#57606a;margin-top:12px;">
+        The distribution is roughly bell-shaped with a slight left skew.
+        The global mean (5.38) lies just above the median (5.32), indicating
+        more countries fall in the lower-mid range, with a long tail toward 7–8.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ══ TOP / BOTTOM 10 ══════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-rankings">🏆 Country Rankings (5-Year Average)</div>
+  <div class="two-col">
+
+    <div class="card">
+      <h3>Top 10 Happiest Countries</h3>
+      <img class="chart-img" src="chart_top10.png" alt="Top 10"/>
+      <table class="stats-table" style="margin-top:16px;">
+        <thead><tr><th>#</th><th>Country</th><th class="num">Avg Score</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank">1</span></td><td>Denmark</td><td class="num">7.546</td></tr>
+          <tr><td><span class="rank">2</span></td><td>Norway</td><td class="num">7.541</td></tr>
+          <tr><td><span class="rank">3</span></td><td>Finland</td><td class="num">7.538</td></tr>
+          <tr><td><span class="rank">4</span></td><td>Switzerland</td><td class="num">7.511</td></tr>
+          <tr><td><span class="rank">5</span></td><td>Iceland</td><td class="num">7.511</td></tr>
+          <tr><td><span class="rank">6</span></td><td>Netherlands</td><td class="num">7.405</td></tr>
+          <tr><td><span class="rank">7</span></td><td>Canada</td><td class="num">7.351</td></tr>
+          <tr><td><span class="rank">8</span></td><td>Sweden</td><td class="num">7.319</td></tr>
+          <tr><td><span class="rank">9</span></td><td>New Zealand</td><td class="num">7.313</td></tr>
+          <tr><td><span class="rank">10</span></td><td>Australia</td><td class="num">7.276</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Bottom 10 Countries</h3>
+      <img class="chart-img" src="chart_bottom10.png" alt="Bottom 10"/>
+      <table class="stats-table" style="margin-top:16px;">
+        <thead><tr><th>#</th><th>Country</th><th class="num">Avg Score</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank red">1</span></td><td>Burundi</td><td class="num">3.079</td></tr>
+          <tr><td><span class="rank red">2</span></td><td>Central African Rep.</td><td class="num">3.134</td></tr>
+          <tr><td><span class="rank red">3</span></td><td>Syria</td><td class="num">3.292</td></tr>
+          <tr><td><span class="rank red">4</span></td><td>South Sudan</td><td class="num">3.383</td></tr>
+          <tr><td><span class="rank red">5</span></td><td>Rwanda</td><td class="num">3.439</td></tr>
+          <tr><td><span class="rank red">6</span></td><td>Tanzania</td><td class="num">3.466</td></tr>
+          <tr><td><span class="rank red">7</span></td><td>Afghanistan</td><td class="num">3.513</td></tr>
+          <tr><td><span class="rank red">8</span></td><td>Togo</td><td class="num">3.544</td></tr>
+          <tr><td><span class="rank red">9</span></td><td>Yemen</td><td class="num">3.626</td></tr>
+          <tr><td><span class="rank red">10</span></td><td>Madagascar</td><td class="num">3.745</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ══════════ GROUP: CORRELATION ══════════ -->
+  <div class="group-banner" id="grp-correlation"><div class="group-title">🔗 Correlation</div><div class="group-sub">Correlation · Factor correlations · GDP vs score · Advanced correlation</div></div>
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 4 — DATA CORRELATION
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-correlation">🔗 Data Correlation</div>
+
+  <p style="font-size:13px;color:#57606a;margin-bottom:20px;">
+    Correlation measures how strongly two columns move together. A value of <strong>+1</strong> means they rise and fall perfectly together,
+    <strong>−1</strong> means one goes up as the other goes down, and <strong>0</strong> means no relationship.
+    We use <strong>Pearson r</strong> throughout, computed on the full 2015–2019 merged dataset (782 rows).
+  </p>
+
+  <!-- strength legend -->
+  <div class="col-legend" style="margin-bottom:20px;gap:20px;">
+    <div class="col-legend-item">
+      <div style="width:14px;height:14px;border-radius:3px;background:#dcfce7;border:1px solid #86efac;"></div>
+      <span style="font-size:12px;color:#15803d;font-weight:600;">Strong (r ≥ 0.60)</span>
+    </div>
+    <div class="col-legend-item">
+      <div style="width:14px;height:14px;border-radius:3px;background:#fef9c3;border:1px solid #fde047;"></div>
+      <span style="font-size:12px;color:#854d0e;font-weight:600;">Moderate (0.30 ≤ r &lt; 0.60)</span>
+    </div>
+    <div class="col-legend-item">
+      <div style="width:14px;height:14px;border-radius:3px;background:#f3f4f6;border:1px solid #d1d5db;"></div>
+      <span style="font-size:12px;color:#57606a;font-weight:600;">Weak (r &lt; 0.30)</span>
+    </div>
+  </div>
+
+  <!-- correlation with score bar + summary table side by side -->
+  <div class="two-col">
+
+    <div class="card">
+      <h3>Correlation of Each Factor with Happiness Score</h3>
+      <img class="chart-img" src="corr_score_bar.png" alt="Correlation bar chart"/>
+    </div>
+
+    <div class="card">
+      <h3>Correlation Summary Table</h3>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th class="num">r with Score</th>
+            <th>Strength</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GDP per Capita</td>
+            <td class="num"><strong>0.790</strong></td>
+            <td><span class="pill pill-high">Strong</span></td>
+            <td style="font-size:12px;">Wealthier nations are significantly happier</td>
+          </tr>
+          <tr>
+            <td>Health</td>
+            <td class="num"><strong>0.743</strong></td>
+            <td><span class="pill pill-high">Strong</span></td>
+            <td style="font-size:12px;">Longer healthy lives tie closely to happiness</td>
+          </tr>
+          <tr>
+            <td>Social Support</td>
+            <td class="num"><strong>0.651</strong></td>
+            <td><span class="pill pill-high">Strong</span></td>
+            <td style="font-size:12px;">Having people to count on boosts wellbeing</td>
+          </tr>
+          <tr>
+            <td>Freedom</td>
+            <td class="num"><strong>0.553</strong></td>
+            <td><span class="pill pill-mid">Moderate</span></td>
+            <td style="font-size:12px;">Personal autonomy has a meaningful effect</td>
+          </tr>
+          <tr>
+            <td>Corruption</td>
+            <td class="num"><strong>0.398</strong></td>
+            <td><span class="pill pill-mid">Moderate</span></td>
+            <td style="font-size:12px;">Less corruption links to higher happiness</td>
+          </tr>
+          <tr>
+            <td>Generosity</td>
+            <td class="num"><strong>0.138</strong></td>
+            <td><span class="pill pill-low">Weak</span></td>
+            <td style="font-size:12px;">Giving behaviour is decoupled from happiness</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#57606a;margin-top:12px;">All correlations positive — higher factor value → higher happiness. Computed on 782 observations (all years).</p>
+    </div>
+
+  </div>
+
+  <!-- scatter grid -->
+  <div class="card">
+    <h3>Scatter Plots — Happiness Score vs Each Factor</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">Each dot = one country-year. Dashed line = linear trend. r and p-value shown per pair.</p>
+    <img class="chart-img" src="corr_scatter_grid.png" alt="Scatter plots grid"/>
+    <div class="insight" style="margin-top:16px;margin-bottom:0;">
+      <strong>Scatter insights:</strong> GDP, Health, and Social Support show a tight, clearly upward trend — the data points cluster close to the trend line.
+      Freedom shows a moderate upward pattern with more scatter. Generosity shows the most scattered cloud with almost no discernible trend, confirming its near-zero correlation.
+      These p-values hold for the pooled 782-row dataset, which counts each country up to 5 times. In the 2019 single-year sample (156 countries), Generosity is <strong>not significant</strong> (r = 0.076, p = 0.347) — treat pooled Generosity significance with caution.
+    </div>
+  </div>
+
+  <!-- full heatmap + pairwise triangle side by side -->
+  <div class="two-col">
+
+    <div class="card">
+      <h3>Full Correlation Heatmap — All Factor Pairs</h3>
+      <p style="font-size:12px;color:#57606a;margin-bottom:12px;">Green = positive correlation · Red = negative · Deeper colour = stronger relationship.</p>
+      <img class="chart-img" src="corr_heatmap_full.png" alt="Full correlation heatmap"/>
+    </div>
+
+    <div class="card">
+      <h3>Pairwise Correlation — Upper Triangle</h3>
+      <p style="font-size:12px;color:#57606a;margin-bottom:12px;">Shows every unique factor pair with r value and strength label.</p>
+      <img class="chart-img" src="corr_pairwise_triangle.png" alt="Pairwise correlation triangle"/>
+    </div>
+
+  </div>
+
+  <!-- notable cross-factor correlations -->
+  <div class="card" style="margin-bottom:0;">
+    <h3>Notable Factor-to-Factor Relationships</h3>
+    <table class="stats-table">
+      <thead>
+        <tr><th>Factor A</th><th>Factor B</th><th class="num">r</th><th>Strength</th><th>What it means</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GDP</td><td>Health</td><td class="num"><strong>0.835</strong></td>
+          <td><span class="pill pill-high">Strong</span></td>
+          <td style="font-size:12px;">Wealthier countries can afford better healthcare — very tight relationship</td>
+        </tr>
+        <tr>
+          <td>GDP</td><td>Social Support</td><td class="num"><strong>0.755</strong></td>
+          <td><span class="pill pill-high">Strong</span></td>
+          <td style="font-size:12px;">Richer societies tend to have stronger social infrastructure</td>
+        </tr>
+        <tr>
+          <td>Health</td><td>Social Support</td><td class="num"><strong>0.719</strong></td>
+          <td><span class="pill pill-high">Strong</span></td>
+          <td style="font-size:12px;">Countries with better health systems also tend to have strong social networks</td>
+        </tr>
+        <tr>
+          <td>Freedom</td><td>Corruption</td><td class="num"><strong>0.439</strong></td>
+          <td><span class="pill pill-mid">Moderate</span></td>
+          <td style="font-size:12px;">Countries with more personal freedom tend to perceive less corruption</td>
+        </tr>
+        <tr>
+          <td>GDP</td><td>Generosity</td><td class="num"><strong>−0.080</strong></td>
+          <td><span class="pill pill-low">Weak/Neg</span></td>
+          <td style="font-size:12px;">Wealthier countries are not more generous — slight inverse relationship</td>
+        </tr>
+        <tr>
+          <td>Generosity</td><td>Freedom</td><td class="num"><strong>0.270</strong></td>
+          <td><span class="pill pill-low">Weak</span></td>
+          <td style="font-size:12px;">Societies with greater freedom tend to be slightly more generous</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="insight" style="margin-top:16px;margin-bottom:0;">
+      <strong>Multicollinearity note (pooled values shown here):</strong> GDP–Health r = 0.788 pooled, but rises to 0.835 in 2019 alone — the only pair exceeding |r| = 0.8 in any year. The pooled value is lower due to Social Support scale shifts across years. See Section C2 for the corrected per-year breakdown.
+    </div>
+  </div>
+
+
+  <!-- ══ CORRELATION ══════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-factor-corr">🔗 Factor Correlations with Happiness (2019)</div>
+  <div class="two-col">
+
+    <div class="card">
+      <h3>Correlation Heatmap</h3>
+      <img class="chart-img" src="chart_correlation.png" alt="Correlation Heatmap"/>
+    </div>
+
+    <div class="card">
+      <h3>Correlation with Happiness Score</h3>
+      <table class="stats-table">
+        <thead><tr><th>Factor</th><th class="num">r value</th><th>Strength</th></tr></thead>
+        <tbody>
+          <tr><td>GDP per Capita</td><td class="num">0.794</td><td><span class="pill pill-high">Strong</span></td></tr>
+          <tr><td>Health (Life Expectancy)</td><td class="num">0.780</td><td><span class="pill pill-high">Strong</span></td></tr>
+          <tr><td>Social Support</td><td class="num">0.777</td><td><span class="pill pill-high">Strong</span></td></tr>
+          <tr><td>Freedom</td><td class="num">0.567</td><td><span class="pill pill-mid">Moderate</span></td></tr>
+          <tr><td>Corruption (Low)</td><td class="num">0.386</td><td><span class="pill pill-mid">Moderate</span></td></tr>
+          <tr><td>Generosity</td><td class="num">0.076</td><td><span class="pill pill-low">Weak</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:#57606a;margin-top:14px;">
+        r = Pearson correlation coefficient. Values computed on 2019 data (156 countries).
+        A higher r means that factor tends to increase alongside happiness.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ══ GDP SCATTER ═══════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-gdp">💰 GDP per Capita vs Happiness</div>
+  <div class="card">
+    <h3>Scatter Plot with Trend Line (2019)</h3>
+    <img class="chart-img" src="chart_gdp_scatter.png" alt="GDP Scatter"/>
+    <p style="font-size:13px;color:#57606a;margin-top:12px;">
+      Each dot is one country. The dashed line shows a clear positive linear relationship —
+      countries with higher GDP per capita tend to report significantly higher happiness scores.
+      The relationship is strong (r = 0.794) but not perfect: some high-GDP countries score lower
+      than expected, and a few lower-income countries outperform their economic position.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 7 — CORRELATION ADDITIONS
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-adv-corr">🔗 Correlation — Advanced</div>
+
+  <!-- C1 — Spearman heatmap -->
+  <div class="card">
+    <h3>C1 — Spearman Rank Correlation Heatmap (All Years)</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">
+      Spearman correlation is robust to outliers and non-normal distributions. It ranks values first, then correlates the ranks — better for skewed columns like Generosity and Corruption.
+    </p>
+    <img class="chart-img" src="corr_spearman_heatmap.png" alt="Spearman heatmap"/>
+    <div style="overflow-x:auto;margin-top:16px;">
+      <table class="stats-table">
+        <thead><tr><th>Factor</th><th class="num">Pearson r</th><th class="num">Spearman ρ</th><th>Difference</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>GDP</td><td class="num">0.790</td><td class="num">0.806</td><td style="color:#15803d;font-size:12px;">ρ stronger</td><td style="font-size:12px;">Relationship is monotonic but slightly non-linear</td></tr>
+          <tr><td>Health</td><td class="num">0.743</td><td class="num">0.762</td><td style="color:#15803d;font-size:12px;">ρ stronger</td><td style="font-size:12px;">Confirms robust association even after outlier trimming</td></tr>
+          <tr><td>Social Support</td><td class="num">0.651</td><td class="num">0.648</td><td style="color:#57606a;font-size:12px;">Near-identical</td><td style="font-size:12px;">Scale change doesn't distort the rank-order relationship</td></tr>
+          <tr><td>Freedom</td><td class="num">0.553</td><td class="num">0.545</td><td style="color:#57606a;font-size:12px;">Near-identical</td><td style="font-size:12px;">Association holds regardless of method</td></tr>
+          <tr><td>Corruption</td><td class="num">0.398</td><td class="num">0.273</td><td style="color:#ef4444;font-size:12px;">ρ weaker</td><td style="font-size:12px;">A few high-corruption outliers inflate the Pearson value</td></tr>
+          <tr><td>Generosity</td><td class="num">0.076</td><td class="num">0.123</td><td style="color:#57606a;font-size:12px;">Both weak</td><td style="font-size:12px;">Confirms genuinely weak relationship under both methods</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- C2 — Strong pairs |r| > 0.8 -->
+  <div class="card">
+    <h3>C2 — Pairs with |r| &gt; 0.8 (Multicollinearity, 2019 Only)</h3>
+    <div class="insight" style="margin-bottom:16px;">
+      <strong>Result (2019 only):</strong> <strong>GDP ↔ Health</strong> (r = 0.835) is the only pair exceeding |r| = 0.8 in 2019.
+      It exceeds this threshold in every year (range 0.816–0.866), confirming persistent multicollinearity between wealth and longevity.
+      The pooled figure (0.788) appears lower only because Social Support's scale shift across years compresses cross-year covariance — it does not mean the relationship weakened.
+    </div>
+    <table class="stats-table">
+      <thead><tr><th>Factor A</th><th>Factor B</th><th class="num">Pooled r (all years)</th><th class="num">r (2019 only)</th><th class="num">r range (per year)</th><th>Flag</th></tr></thead>
+      <tbody>
+        <tr><td>GDP</td><td>Health</td><td class="num">0.788</td><td class="num"><strong>0.835</strong></td><td class="num">0.816–0.866</td><td><span class="pill pill-high">⚑ |r|&gt;0.8 every year</span></td></tr>
+        <tr><td>GDP</td><td>Social Support</td><td class="num">0.593</td><td class="num">0.755</td><td class="num">0.645–0.755</td><td><span class="pill pill-mid">Moderate</span></td></tr>
+        <tr><td>Health</td><td>Social Support</td><td class="num">0.573</td><td class="num">0.719</td><td class="num">0.531–0.719</td><td><span class="pill pill-mid">Moderate</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:16px;">
+      <p style="font-size:12px;font-weight:600;color:#1e1b4b;margin-bottom:8px;">Variance Inflation Factors (VIF) — 2019 regression</p>
+      <table class="stats-table">
+        <thead><tr><th>Factor</th><th class="num">VIF</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Health (Life Exp.)</td><td class="num" style="color:#dc2626;font-weight:700;">34.3</td><td style="font-size:12px;">High — collinear with GDP; keep but interpret jointly</td></tr>
+          <tr><td>Social Support</td><td class="num" style="color:#dc2626;font-weight:700;">31.7</td><td style="font-size:12px;">High — collinear with GDP and Health</td></tr>
+          <tr><td>GDP per Capita</td><td class="num" style="color:#dc2626;font-weight:700;">23.4</td><td style="font-size:12px;">High — correlated with both Health and Social Support</td></tr>
+          <tr><td>Freedom</td><td class="num" style="color:#f59e0b;font-weight:700;">13.4</td><td style="font-size:12px;">Moderate — some overlap with GDP/Social Support</td></tr>
+          <tr><td>Generosity</td><td class="num" style="color:#15803d;">5.1</td><td style="font-size:12px;">Acceptable — largely independent</td></tr>
+          <tr><td>Corruption</td><td class="num" style="color:#15803d;">3.4</td><td style="font-size:12px;">Low — most independent factor</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:#57606a;margin-top:8px;">Note: VIFs are high for the top three factors because the WHR scores are <em>designed</em> to be correlated — they are sub-decompositions of the same national happiness total. This does not invalidate the regression but means β ranks between GDP, Social Support, and Health should be treated as approximate, not definitive.</p>
+    </div>
+    <p style="font-size:12px;color:#57606a;margin-top:12px;">
+      <em>Correlation, not causation:</em> GDP and Health are correlated because wealthier countries invest more in healthcare. Both are likely influenced by a third variable: stable long-run governance and institutional quality.
+    </p>
+  </div>
+
+  <!-- C3 — Social Support scale note + side-by-side heatmaps -->
+  <div class="card">
+    <h3>C3 — Social Support Scale Caveat: All Years vs 2019 Only</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">
+      The Social Support column changes scale between years: 2015–16 used a different encoding than 2017–19 (mean shifts from ~0.99 to ~1.21). This <strong>deflates</strong> the pooled Pearson r for Social Support (0.649 pooled vs 0.741–0.777 in individual years) — the opposite of inflating it. The right panel (2019 only) is the cleanest and highest view.
+    </p>
+    <img class="chart-img" src="corr_allyears_vs_2019.png" alt="All years vs 2019 correlation"/>
+    <div class="insight" style="margin-top:14px;margin-bottom:0;">
+      <strong>Conclusion:</strong> Core findings hold under both views — GDP, Health, and Social Support remain the top three correlates with happiness. The scale change shifts Social Support's absolute values but not its rank-order relationship with Score.
+      Always prefer <strong>single-year correlations</strong> for Social Support to avoid scale artefacts.
+    </div>
+  </div>
+
+  <!-- ══════════ GROUP: ANALYSIS ══════════ -->
+  <div class="group-banner" id="grp-analysis"><div class="group-title">🧮 Analysis</div><div class="group-sub">Data manipulation · Statistical tests · Visualisation</div></div>
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 5 — MANIPULATION
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-manipulation">🔄 Data Manipulation</div>
+
+  <!-- A1 — Rank change -->
+  <div class="card">
+    <h3>A1 — Rank Change 2015 → 2019 (152 countries tracked)</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">
+      Positive = climbed (less = happier) · Negative = fell · Only countries present in both years included.
+    </p>
+    <img class="chart-img" src="manip_rank_change.png" alt="Rank change chart"/>
+    <div class="two-col" style="margin-top:16px;gap:16px;">
+      <div>
+        <p style="font-size:12px;font-weight:600;margin-bottom:8px;">Top 5 Risers</p>
+        <table class="stats-table">
+          <thead><tr><th>Country</th><th class="num">Rank 2015</th><th class="num">Rank 2019</th><th class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Benin</td><td class="num">155</td><td class="num">102</td><td class="num" style="color:#15803d;font-weight:700;">+53</td></tr>
+            <tr><td>Ivory Coast</td><td class="num">151</td><td class="num">99</td><td class="num" style="color:#15803d;font-weight:700;">+52</td></tr>
+            <tr><td>Honduras</td><td class="num">105</td><td class="num">59</td><td class="num" style="color:#15803d;font-weight:700;">+46</td></tr>
+            <tr><td>Hungary</td><td class="num">104</td><td class="num">62</td><td class="num" style="color:#15803d;font-weight:700;">+42</td></tr>
+            <tr><td>Gabon</td><td class="num">120</td><td class="num">81</td><td class="num" style="color:#15803d;font-weight:700;">+39</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;margin-bottom:8px;">Top 5 Fallers</p>
+        <table class="stats-table">
+          <thead><tr><th>Country</th><th class="num">Rank 2015</th><th class="num">Rank 2019</th><th class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Venezuela</td><td class="num">23</td><td class="num">108</td><td class="num" style="color:#dc2626;font-weight:700;">−85</td></tr>
+            <tr><td>Zambia</td><td class="num">85</td><td class="num">138</td><td class="num" style="color:#dc2626;font-weight:700;">−53</td></tr>
+            <tr><td>Lesotho</td><td class="num">99</td><td class="num">146</td><td class="num" style="color:#dc2626;font-weight:700;">−47</td></tr>
+            <tr><td>Swaziland</td><td class="num">116</td><td class="num">150</td><td class="num" style="color:#dc2626;font-weight:700;">−34</td></tr>
+            <tr><td>Zimbabwe</td><td class="num">115</td><td class="num">146</td><td class="num" style="color:#dc2626;font-weight:700;">−31</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- A2 — Region averages -->
+  <div class="card">
+    <h3>A2 — Region Average Scores (2019)</h3>
+    <img class="chart-img" src="manip_region_avg_bar.png" alt="Region average bar"/>
+    <div style="overflow-x:auto;margin-top:16px;">
+      <table class="stats-table">
+        <thead><tr><th>Region</th><th class="num">Mean Score</th><th class="num">Median</th><th class="num">Countries (2019)</th></tr></thead>
+        <tbody>
+          <tr><td>Australia &amp; New Zealand</td><td class="num">7.268</td><td class="num">7.268</td><td class="num">2</td></tr>
+          <tr><td>North America</td><td class="num">7.085</td><td class="num">7.085</td><td class="num">2</td></tr>
+          <tr><td>Western Europe</td><td class="num">6.842</td><td class="num">7.021</td><td class="num">21</td></tr>
+          <tr><td>Latin America &amp; Caribbean</td><td class="num">5.954</td><td class="num">6.105</td><td class="num">21</td></tr>
+          <tr><td>Eastern Asia</td><td class="num">5.689</td><td class="num">5.658</td><td class="num">6</td></tr>
+          <tr><td>Middle East &amp; Northern Africa</td><td class="num">5.237</td><td class="num">5.198</td><td class="num">19</td></tr>
+          <tr><td>Southeastern Asia</td><td class="num">5.274</td><td class="num">5.195</td><td class="num">9</td></tr>
+          <tr><td>Central &amp; Eastern Europe</td><td class="num">5.562</td><td class="num">5.323</td><td class="num">29</td></tr>
+          <tr><td>Southern Asia</td><td class="num">4.527</td><td class="num">4.456</td><td class="num">7</td></tr>
+          <tr><td>Sub-Saharan Africa</td><td class="num">4.300</td><td class="num">4.077</td><td class="num">40</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- A3 — South Asia comparison -->
+  <div class="card">
+    <h3>A3 — India vs Neighbouring Countries (2019)</h3>
+    <div style="overflow-x:auto;">
+      <table class="stats-table">
+        <thead>
+          <tr><th>Country</th><th class="num">Rank</th><th class="num">Score</th><th class="num">GDP</th><th class="num">Social Support</th><th class="num">Health</th><th class="num">Freedom</th><th class="num">Generosity</th><th class="num">Corruption</th></tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fef9c3;"><td><strong>India</strong></td><td class="num">140</td><td class="num">4.015</td><td class="num">0.755</td><td class="num">0.765</td><td class="num">0.588</td><td class="num">0.498</td><td class="num">0.200</td><td class="num">0.085</td></tr>
+          <tr><td>Pakistan</td><td class="num">67</td><td class="num">5.653</td><td class="num">0.677</td><td class="num">0.886</td><td class="num">0.535</td><td class="num">0.313</td><td class="num">0.220</td><td class="num">0.098</td></tr>
+          <tr><td>Bangladesh</td><td class="num">125</td><td class="num">4.456</td><td class="num">0.562</td><td class="num">0.928</td><td class="num">0.723</td><td class="num">0.527</td><td class="num">0.166</td><td class="num">0.143</td></tr>
+          <tr><td>Sri Lanka</td><td class="num">130</td><td class="num">4.366</td><td class="num">0.949</td><td class="num">1.265</td><td class="num">0.831</td><td class="num">0.470</td><td class="num">0.244</td><td class="num">0.047</td></tr>
+          <tr><td>Nepal</td><td class="num">100</td><td class="num">4.913</td><td class="num">0.446</td><td class="num">1.226</td><td class="num">0.677</td><td class="num">0.439</td><td class="num">0.285</td><td class="num">0.089</td></tr>
+          <tr><td>China</td><td class="num">93</td><td class="num">5.191</td><td class="num">1.029</td><td class="num">1.125</td><td class="num">0.893</td><td class="num">0.521</td><td class="num">0.058</td><td class="num">0.100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight" style="margin-top:14px;margin-bottom:0;">
+      <strong>Key finding:</strong> India ranks 140th despite having a higher GDP score than Bangladesh, Nepal, and Pakistan.
+      India's Social Support (0.765) is by far the lowest in the group — suggesting weak perceived social networks are the main drag on India's score, not income alone.
+      Pakistan ranks 73 places above India despite lower GDP — driven by much stronger Social Support (0.886).
+    </div>
+  </div>
+
+  <!-- A4 — India rank + percentile by year -->
+  <div class="card">
+    <h3>A4 — India's Rank, Score &amp; Percentile 2015–2019</h3>
+    <table class="stats-table">
+      <thead><tr><th>Year</th><th class="num">Global Rank</th><th class="num">Score</th><th class="num">Percentile (bottom %)</th><th>Trend</th></tr></thead>
+      <tbody>
+        <tr><td>2015</td><td class="num">117</td><td class="num">4.565</td><td class="num">26.6%</td><td style="color:#f59e0b;">▶ Baseline</td></tr>
+        <tr><td>2016</td><td class="num">118</td><td class="num">4.404</td><td class="num">25.5%</td><td style="color:#ef4444;">▼ Slight decline</td></tr>
+        <tr><td>2017</td><td class="num">122</td><td class="num">4.315</td><td class="num">21.9%</td><td style="color:#ef4444;">▼ Declining</td></tr>
+        <tr><td>2018</td><td class="num">133</td><td class="num">4.190</td><td class="num">15.4%</td><td style="color:#ef4444;">▼ Sharper drop</td></tr>
+        <tr><td>2019</td><td class="num">140</td><td class="num">4.015</td><td class="num">10.9%</td><td style="color:#dc2626;">▼ Lowest point</td></tr>
+      </tbody>
+    </table>
+    <div class="insight" style="margin-top:14px;margin-bottom:0;">
+      India fell 23 rank positions over 5 years and dropped from the 27th to the 11th percentile — meaning by 2019, only the bottom 11% of countries scored lower. The score fell 0.55 points (−12%) while the global average stayed flat.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 6 — STATISTICS
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-stats">🧮 Statistical Tests</div>
+
+  <p style="font-size:13px;color:#57606a;margin-bottom:20px;">
+    All inferential tests use <strong>2019 data only</strong> (156 countries) unless otherwise noted, to avoid counting the same country 5 times. Effect sizes are reported alongside p-values.
+  </p>
+
+  <!-- B0 — Region stats table -->
+  <div class="card">
+    <h3>B0 — Mean / Median / SD / IQR by Region (2019 Happiness Score)</h3>
+    <div style="overflow-x:auto;">
+      <table class="stats-table">
+        <thead><tr><th>Region</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Std Dev</th><th class="num">IQR</th><th class="num">n</th></tr></thead>
+        <tbody>
+          <tr><td>Australia &amp; New Zealand</td><td class="num">7.268</td><td class="num">7.268</td><td class="num">0.102</td><td class="num">0.072</td><td class="num">2</td></tr>
+          <tr><td>North America</td><td class="num">7.085</td><td class="num">7.085</td><td class="num">0.286</td><td class="num">0.202</td><td class="num">2</td></tr>
+          <tr><td>Western Europe</td><td class="num">6.842</td><td class="num">7.021</td><td class="num">0.794</td><td class="num">1.139</td><td class="num">21</td></tr>
+          <tr><td>Latin America &amp; Caribbean</td><td class="num">5.954</td><td class="num">6.105</td><td class="num">0.638</td><td class="num">0.883</td><td class="num">21</td></tr>
+          <tr><td>Eastern Asia</td><td class="num">5.689</td><td class="num">5.658</td><td class="num">0.428</td><td class="num">0.609</td><td class="num">6</td></tr>
+          <tr><td>Middle East &amp; N. Africa</td><td class="num">5.237</td><td class="num">5.198</td><td class="num">0.839</td><td class="num">1.223</td><td class="num">19</td></tr>
+          <tr><td>Southeastern Asia</td><td class="num">5.274</td><td class="num">5.195</td><td class="num">0.511</td><td class="num">0.715</td><td class="num">9</td></tr>
+          <tr><td>Central &amp; Eastern Europe</td><td class="num">5.562</td><td class="num">5.323</td><td class="num">0.611</td><td class="num">0.858</td><td class="num">29</td></tr>
+          <tr><td>Southern Asia</td><td class="num">4.527</td><td class="num">4.456</td><td class="num">0.620</td><td class="num">0.715</td><td class="num">7</td></tr>
+          <tr><td>Sub-Saharan Africa</td><td class="num">4.300</td><td class="num">4.077</td><td class="num">0.639</td><td class="num">0.885</td><td class="num">40</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- B1 — 95% CI -->
+  <div class="card">
+    <h3>B1 — 95% Confidence Interval of Global Mean Score (2019)</h3>
+    <div style="display:flex;align-items:center;gap:24px;margin:16px 0;">
+      <div class="kpi" style="min-width:140px;"><div class="label">Sample Mean</div><div class="value" style="font-size:22px;">5.407</div><div class="sub">n = 156 countries</div></div>
+      <div class="kpi" style="min-width:140px;"><div class="label">95% CI Lower</div><div class="value" style="font-size:22px;color:#ef4444;">5.231</div></div>
+      <div class="kpi" style="min-width:140px;"><div class="label">95% CI Upper</div><div class="value" style="font-size:22px;color:#10b981;">5.583</div></div>
+      <div class="kpi" style="min-width:140px;"><div class="label">CI Width</div><div class="value" style="font-size:22px;color:#7c5cd8;">0.352</div></div>
+    </div>
+    <p style="font-size:13px;color:#57606a;">We are 95% confident the true global mean happiness score lies between <strong>5.231</strong> and <strong>5.583</strong>. The interval is relatively narrow because n=156 is large enough that the standard error (≈0.090) shrinks the range considerably.</p>
+  </div>
+
+  <!-- B2 — ANOVA -->
+  <div class="card">
+    <h3>B2 — One-Way ANOVA: Score Across Regions (2019)</h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 16px;">
+      <div class="kpi" style="min-width:120px;"><div class="label">F-statistic</div><div class="value" style="font-size:22px;">26.09</div></div>
+      <div class="kpi" style="min-width:120px;"><div class="label">p-value</div><div class="value" style="font-size:22px;color:#15803d;">&lt;0.0001</div></div>
+      <div class="kpi" style="min-width:120px;"><div class="label">η² (Effect size)</div><div class="value" style="font-size:22px;color:#3b82d4;">0.617</div></div>
+      <div class="kpi" style="min-width:140px;"><div class="label">Interpretation</div><div class="value" style="font-size:14px;font-weight:600;color:#1f2328;margin-top:4px;">Large effect</div><div class="sub">η² &gt; 0.14 = large</div></div>
+    </div>
+    <p style="font-size:13px;color:#57606a;">
+      <strong>Result:</strong> Region has a statistically significant effect on happiness scores (p &lt; 0.0001).
+      η² = 0.617 means <strong>61.7% of the variance in happiness is explained by region alone</strong> — a very large effect. Geography and regional culture/institutions are dominant determinants of happiness, not just individual country characteristics.
+    </p>
+    <img class="chart-img" src="stat_region_factor_heatmap.png" alt="Region factor heatmap" style="margin-top:16px;"/>
+  </div>
+
+  <!-- B3 — Paired t-test -->
+  <div class="card">
+    <h3>B3 — Paired t-test: 2015 vs 2019 (152 paired countries)</h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 16px;">
+      <div class="kpi" style="min-width:120px;"><div class="label">t-statistic</div><div class="value" style="font-size:22px;">1.376</div></div>
+      <div class="kpi" style="min-width:120px;"><div class="label">p-value</div><div class="value" style="font-size:22px;color:#f59e0b;">0.171</div></div>
+      <div class="kpi" style="min-width:120px;"><div class="label">Cohen's d</div><div class="value" style="font-size:22px;color:#57606a;">0.112</div></div>
+      <div class="kpi" style="min-width:140px;"><div class="label">Interpretation</div><div class="value" style="font-size:14px;font-weight:600;color:#f59e0b;margin-top:4px;">Not significant</div><div class="sub">p &gt; 0.05; tiny effect</div></div>
+    </div>
+    <p style="font-size:13px;color:#57606a;">
+      <strong>Result:</strong> No statistically detectable change in global happiness between 2015 and 2019 (mean diff = +0.057, 95% CI −0.024 to 0.137, p = 0.171, Cohen's d = 0.112). The world as a whole neither became measurably happier nor unhappier — individual country movements cancelled out at the global level.
+    </p>
+  </div>
+
+  <!-- B4 — Multiple regression -->
+  <div class="card">
+    <h3>B4 — Multiple Regression: Which Factor Has the Largest Independent Effect?</h3>
+    <img class="chart-img" src="stat_beta_coefficients.png" alt="Beta coefficients"/>
+    <div style="overflow-x:auto;margin-top:16px;">
+      <table class="stats-table">
+        <thead><tr><th>Factor</th><th class="num">β (z-scored X &amp; y)</th><th class="num">p-value</th><th>Relative Rank</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Social Support</td><td class="num"><strong>0.302</strong></td><td class="num">0.0000</td><td><span class="pill pill-high">1st</span></td><td style="font-size:12px;">Statistically significant — but not distinguishable from GDP given overlapping CIs</td></tr>
+          <tr><td>GDP per Capita</td><td class="num"><strong>0.278</strong></td><td class="num">0.0005</td><td><span class="pill pill-high">2nd</span></td><td style="font-size:12px;">Statistically significant; Social Support and GDP β are close — treat ranking as approximate</td></tr>
+          <tr><td>Health</td><td class="num"><strong>0.235</strong></td><td class="num">0.0016</td><td><span class="pill pill-mid">3rd</span></td><td style="font-size:12px;">Statistically significant; life expectancy has a clear independent contribution</td></tr>
+          <tr><td>Freedom</td><td class="num"><strong>0.187</strong></td><td class="num">0.0002</td><td><span class="pill pill-mid">4th</span></td><td style="font-size:12px;">Statistically significant even after controlling for wealth</td></tr>
+          <tr><td>Corruption</td><td class="num"><strong>0.083</strong></td><td class="num" style="color:#f59e0b;">0.0751</td><td><span class="pill pill-low">5th</span></td><td style="font-size:12px;"><strong>Not significant (p = 0.075)</strong> — cannot rule out that this effect is sampling noise</td></tr>
+          <tr><td>Generosity</td><td class="num"><strong>0.042</strong></td><td class="num" style="color:#ef4444;">0.3267</td><td><span class="pill pill-low">6th</span></td><td style="font-size:12px;">Not significant (p = 0.327) — negligible independent contribution</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:#57606a;margin-top:12px;">
+      Model R² = <strong>0.779</strong> — the six factors together explain 77.9% of the variance in happiness scores.
+      β coefficients computed with both X and y z-scored, so each β represents the change in Score (in score standard deviations) per one standard-deviation increase in that factor, <em>holding all others constant</em>.
+      <strong>Limitation:</strong> WHR factors are the model's own estimated contributions to the score, not independent measurements — the regression shows how much each sub-score varies relative to the total, not causal importance.
+      <strong>Note:</strong> Corruption is not significant at α = 0.05 (p = 0.075). Generosity is not significant (p = 0.327). Social Support and GDP β values are close; the ranking between them should be treated as approximate.
+    </p>
+  </div>
+
+  <!-- B5 — Generosity non-significance -->
+  <div class="card">
+    <h3>B5 — Why Generosity Is Not Significant</h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 16px;">
+      <div class="kpi" style="min-width:120px;"><div class="label">Pearson r</div><div class="value" style="font-size:22px;color:#57606a;">0.076</div></div>
+      <div class="kpi" style="min-width:120px;"><div class="label">p-value</div><div class="value" style="font-size:22px;color:#f59e0b;">0.347</div></div>
+      <div class="kpi" style="min-width:120px;"><div class="label">β (regression)</div><div class="value" style="font-size:22px;color:#57606a;">0.047</div></div>
+      <div class="kpi" style="min-width:160px;"><div class="label">Verdict</div><div class="value" style="font-size:14px;font-weight:600;color:#f59e0b;margin-top:4px;">Not significant</div><div class="sub">p = 0.347 &gt; 0.05</div></div>
+    </div>
+    <p style="font-size:13px;color:#57606a;">
+      Generosity is the only factor with a non-significant correlation with happiness. Three reasons explain this:<br>
+      (1) <strong>Construct mismatch</strong> — the WHR measures residual giving beyond what GDP predicts, not absolute donations; this residual is by design independent of wealth.<br>
+      (2) <strong>Right skew</strong> — a few very generous countries (Myanmar, Indonesia) pull the mean up without matching happiness gains, compressing the correlation signal.<br>
+      (3) <strong>Direction question</strong> — research suggests happy people give more (reverse causality), but WHR measures the reverse; this bidirectionality weakens the signal in a cross-sectional snapshot.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 8 — VISUALISATION
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-viz">📈 Visualisation</div>
+
+  <!-- D1 — Plotly GDP scatter -->
+  <div class="card">
+    <h3>D1 — Higher GDP on Average Means More Happiness — But Region Matters: Same GDP, Different Scores by Culture</h3>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px;">2019 · Each dot = one country · Coloured by region · Trend line per region · r = 0.794</p>
+    <img class="chart-img" src="viz_gdp_scatter_plotly.png" alt="GDP scatter Plotly"/>
+    <div class="insight" style="margin-top:14px;margin-bottom:0;">
+      Latin American countries consistently score <em>above</em> their GDP trend line — the "Latin American happiness premium" is real. Sub-Saharan African countries cluster in the bottom-left and sit on or below the trend, suggesting GDP fully predicts their lower scores with no regional bonus.
+    </div>
+  </div>
+
+  <!-- D2 — South Asia line chart -->
+  <div class="card">
+    <h3>D2 — India's Decline Was the Steepest in South Asia; Bangladesh Ahead Every Year 2015–2019</h3>
+    <img class="chart-img" src="viz_south_asia_line.png" alt="South Asia line chart"/>
+    <div class="insight" style="margin-top:14px;margin-bottom:0;">
+      China's rank fell from 84 (2015) to 93 (2019) — it did not climb. Pakistan <em>rose</em> from rank 81 to 67 (score 5.19 → 5.65). Bangladesh was ahead of India every year (gap +0.13 to +0.44 pts) and also declined; India's fall was the steepest in the group. India's decline cannot be attributed to Social Support alone — the 2015–16 values use a different scale and are not directly comparable to 2017–19 (India SS: 0.382 in 2015 vs 0.754 in 2017, a scale artefact). Within the comparable 2017–19 window, India's Social Support was flat (0.754 → 0.747 → 0.765). Nepal (rank 100, score 4.913) sits 40 ranks above India despite much lower GDP; its Social Support (1.226) is notably higher than India's (0.765).
+    </div>
+  </div>
+
+  <!-- D3 — Region avg bar (re-use from section A) -->
+  <div class="card">
+    <h3>D3 — Sub-Saharan Africa Is 1.1 Points Below the Global Average; Western Europe Is 2.54 Points Ahead</h3>
+    <img class="chart-img" src="manip_region_avg_bar.png" alt="Region average bar"/>
+    <p style="font-size:12px;color:#57606a;margin-top:12px;">Global average (2019) = 5.407. Sub-Saharan Africa (4.300, n=40) is 1.107 below the global mean — not "2+ points". Southern Asia (4.527, n=7) is 0.880 below. Western Europe (6.842) minus Sub-Saharan Africa (4.300) = 2.542 points. The gap between Aus/NZ (7.268) and Sub-Saharan Africa (4.300) is 2.968 points.</p>
+  </div>
+
+  <!-- D4 — Choropleth -->
+  <div class="card">
+    <h3>D4 — 2019 World Happiness Map: Nordic Countries Top the Globe; Sub-Saharan Africa the Lowest Tier</h3>
+    <img class="chart-img" src="viz_choropleth_2019.png" alt="World choropleth 2019"/>
+    <div class="insight" style="margin-top:14px;margin-bottom:0;">
+      The geographic clustering is stark: an entire continent (Africa) is in the red-orange band, while Northern Europe, North America, and Australia form the green cluster. The Middle East shows the greatest within-region spread — oil-rich Gulf states (UAE 6.825, Qatar 6.374) sit far above conflict-affected states (Yemen 3.380, Syria 3.462).
+    </div>
+  </div>
+
+  <!-- ══════════ GROUP: INSIGHTS ══════════ -->
+  <div class="group-banner" id="grp-insights"><div class="group-title">💡 Insights</div><div class="group-sub">Key insights · Conclusions &amp; recommendations</div></div>
+  <!-- ══ KEY INSIGHTS ════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-insights">🔍 Key Insights</div>
+
+  <div class="insight"><strong>GDP is the strongest bivariate correlate</strong> of happiness (r = 0.794 in 2019). Countries with higher GDP per capita consistently rank higher. However in multiple regression, Social Support (β = 0.302) narrowly edges GDP (β = 0.278).</div>
+  <div class="insight"><strong>Social Support</strong> (r = 0.777 in 2019) and <strong>Healthy Life Expectancy</strong> (r = 0.780 in 2019) are nearly as impactful as GDP — wealth alone does not explain happiness.</div>
+  <div class="insight"><strong>Generosity has almost no correlation</strong> with happiness scores (r = 0.076, p = 0.347 in 2019 — not significant), suggesting individual giving behaviour is decoupled from societal wellbeing at the national level.</div>
+  <div class="insight"><strong>Northern European countries dominate the top rankings</strong> — Finland, Denmark, Norway, Iceland all consistently top the list. Switzerland and Netherlands also appear. Canada and New Zealand also rank in the top 10 (not purely Nordic).</div>
+  <div class="insight"><strong>Global happiness is very stable</strong>: the world average showed no statistically detectable change (mean +0.057, 95% CI −0.024 to 0.137, p = 0.171, n = 152 paired countries).</div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       SECTION 9 — INSIGHTS
+  ══════════════════════════════════════════════════════════════════════════════ -->
+  <div class="section-title" id="sec-conclusion">💡 Insights &amp; Conclusions</div>
+
+  <!-- Plain-English summary -->
+  <div class="card" style="background:#f0f7ff;border-color:#93c5fd;">
+    <h3 style="color:#1d4ed8;">Plain English Answer: Which Factors Explain Happiness, and Where Does India Stand?</h3>
+    <p style="font-size:14px;line-height:1.8;margin-top:8px;">
+      Happiness is driven primarily by <strong>Social Support, GDP per Capita, and Healthy Life Expectancy</strong> — together they explain nearly 78% of the variation across countries. In multiple regression (R² = 0.779), Social Support has the largest coefficient (β = 0.302, p &lt; 0.0001) followed closely by GDP (β = 0.278, p = 0.0005); note these two are not statistically distinguishable given the high multicollinearity. Corruption (β = 0.083, p = 0.075) and Generosity (β = 0.042, p = 0.327) are not statistically significant.
+      India ranked 140th out of 156 countries in 2019, falling 23 positions over five years — not because India became poorer. Its Social Support (0.765) is the lowest among its peers in 2019. The 2015–16 Social Support values use a different scale; the within-comparable-window (2017–19) trend for India's Social Support was essentially flat, not in collapse. Pakistan (rank 67) improved its rank from 81 to 67, with higher social support. Bangladesh was ahead of India in every year 2015–2019 and also declined; India's decline was the steepest.
+    </p>
+  </div>
+
+  <!-- 5 ranked insights -->
+  <div class="card">
+    <h3>Top 5 Insights — Ranked by Importance</h3>
+
+    <div style="border-left:4px solid #10b981;padding:14px 18px;background:#f0fdf4;border-radius:0 8px 8px 0;margin-bottom:16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#15803d;margin-bottom:4px;">Insight #1 · Most Important</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Social Support and GDP are the two leading independent predictors — not statistically distinguishable</div>
+      <div style="font-size:13px;color:#1f2328;margin-bottom:6px;">
+        <strong>What the data shows:</strong> β(Social Support) = 0.302, β(GDP) = 0.278 (z-scored regression, R² = 0.779). Both are statistically significant (p &lt; 0.001). Given high VIFs (Social Support VIF = 31.7, GDP VIF = 23.4), the difference in β is within sampling uncertainty — treat them as jointly dominant, not definitively ranked.
+      </div>
+      <div style="font-size:13px;color:#57606a;margin-bottom:6px;"><strong>Chart:</strong> B4 — Regression Table · <strong>Confidence:</strong> <span style="background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">High</span></div>
+      <div style="font-size:13px;background:#fff;padding:10px 14px;border-radius:6px;border:1px solid #bbf7d0;">
+        <strong>So what:</strong> Policymakers who focus only on economic growth miss the larger lever. Investments in community networks, mental-health services, and social infrastructure may deliver more happiness per dollar than pure GDP growth.
+      </div>
+    </div>
+
+    <div style="border-left:4px solid #3b82d4;padding:14px 18px;background:#eff6ff;border-radius:0 8px 8px 0;margin-bottom:16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#1d4ed8;margin-bottom:4px;">Insight #2</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Region explains 62% of happiness variance (η²); the six factors together explain 78% (R²)</div>
+      <div style="font-size:13px;color:#1f2328;margin-bottom:6px;">
+        <strong>What the data shows:</strong> ANOVA η² = 0.617, F = 26.09, p &lt; 0.0001. Western Europe (6.842) minus Sub-Saharan Africa (4.300) = 2.54 points. The six-factor regression R² = 0.779 — the factors add incremental explanatory power beyond region alone. Neither dominates; both matter.
+      </div>
+      <div style="font-size:13px;color:#57606a;margin-bottom:6px;"><strong>Chart:</strong> D4 — Choropleth Map · <strong>Confidence:</strong> <span style="background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">High</span></div>
+      <div style="font-size:13px;background:#fff;padding:10px 14px;border-radius:6px;border:1px solid #bfdbfe;">
+        <strong>So what:</strong> Regional institutions, cultural norms, and historical governance trajectories shape happiness more than any single policy lever a country can flip in the short term.
+      </div>
+    </div>
+
+    <div style="border-left:4px solid #f59e0b;padding:14px 18px;background:#fffbeb;border-radius:0 8px 8px 0;margin-bottom:16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#b45309;margin-bottom:4px;">Insight #3</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">India's rank decline was the steepest in South Asia; Bangladesh stayed ahead every year; both declined</div>
+      <div style="font-size:13px;color:#1f2328;margin-bottom:6px;">
+        <strong>What the data shows:</strong> India fell from rank 117 (2015) to rank 140 (2019) — 23 positions, the steepest drop in the group. Bangladesh was ahead of India in every year (gaps +0.13 to +0.44 pts) and also declined. India's Social Support (0.765 in 2019) is the lowest among peers. The 2015–16 SS values are on a different scale — comparisons should be limited to 2017–19 (India SS flat: 0.754 → 0.747 → 0.765). Pakistan rose from 81st to 67th. China's rank fell from 84th to 93rd.
+      </div>
+      <div style="font-size:13px;color:#57606a;margin-bottom:6px;"><strong>Chart:</strong> D2 — South Asia Line Chart, A3 — Neighbour Table · <strong>Confidence:</strong> <span style="background:#fef9c3;color:#854d0e;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">Medium</span> (SS scale caveat)</div>
+      <div style="font-size:13px;background:#fff;padding:10px 14px;border-radius:6px;border:1px solid #fde68a;">
+        <strong>So what:</strong> India's economic growth (GDP score 0.755) is not translating into wellbeing. Its Social Support remains the lowest in its peer group. This is a warning signal for policymakers focused purely on GDP metrics.
+      </div>
+    </div>
+
+    <div style="border-left:4px solid #7c5cd8;padding:14px 18px;background:#f5f3ff;border-radius:0 8px 8px 0;margin-bottom:16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5b21b6;margin-bottom:4px;">Insight #4</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Global happiness did not change — but individual country volatility is high</div>
+      <div style="font-size:13px;color:#1f2328;margin-bottom:6px;">
+        <strong>What the data shows:</strong> Paired t-test mean diff = +0.057, 95% CI [−0.024, 0.137], p = 0.171, Cohen's d = 0.112 — no statistically detectable change. Yet Venezuela fell 85 ranks and Benin rose 53 ranks in the same period. Country-level changes are real and large; they cancel out at the global aggregate.
+      </div>
+      <div style="font-size:13px;color:#57606a;margin-bottom:6px;"><strong>Chart:</strong> A1 — Rank Change Chart · <strong>Confidence:</strong> <span style="background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">High</span></div>
+      <div style="font-size:13px;background:#fff;padding:10px 14px;border-radius:6px;border:1px solid #ddd6fe;">
+        <strong>So what:</strong> Global averages can mask dramatic individual country trajectories. Tracking rank change is a more sensitive signal of a country's happiness trajectory than year-to-year score changes.
+      </div>
+    </div>
+
+    <div style="border-left:4px solid #ef4444;padding:14px 18px;background:#fef2f2;border-radius:0 8px 8px 0;margin-bottom:0;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#991b1b;margin-bottom:4px;">Insight #5</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Generosity is the one factor that doesn't explain happiness — a surprising non-finding</div>
+      <div style="font-size:13px;color:#1f2328;margin-bottom:6px;">
+        <strong>What the data shows:</strong> r = 0.076, p = 0.347 (not significant, 2019). β = 0.042 (z-scored). Note: Corruption (β = 0.083, p = 0.075) is also not significant at α = 0.05 — only Social Support, GDP, Health, and Freedom are clearly significant.
+      </div>
+      <div style="font-size:13px;color:#57606a;margin-bottom:6px;"><strong>Chart:</strong> B5 · <strong>Confidence:</strong> <span style="background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:12px;font-size:11px;font-weight:700;">High</span></div>
+      <div style="font-size:13px;background:#fff;padding:10px 14px;border-radius:6px;border:1px solid #fecaca;">
+        <strong>So what:</strong> Individual generosity is decoupled from societal happiness at the country level. This challenges the intuitive assumption that more giving societies are happier — the direction likely runs the other way (happiness → generosity), and this dataset cannot capture that.
+      </div>
+    </div>
+  </div>
+
+  <!-- What data shows vs what we guess -->
+  <div class="card">
+    <h3>What the Data Shows vs What We Guess</h3>
+    <table class="stats-table">
+      <thead><tr><th>Common Assumption</th><th>What the Data Actually Shows</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Richer countries are happier</td>
+          <td>Mostly true — GDP has r=0.790 — but Social Support has a larger independent β</td>
+          <td><span class="pill pill-mid">Partly true</span></td>
+        </tr>
+        <tr>
+          <td>Generosity makes societies happy</td>
+          <td>No evidence — r=0.076, p=0.347; Generosity β=0.047 (negligible)</td>
+          <td><span class="pill" style="background:#fee2e2;color:#991b1b;">False</span></td>
+        </tr>
+        <tr>
+          <td>Global happiness is rising</td>
+          <td>Statistically unchanged 2015–2019 (paired t p=0.171, d=0.112)</td>
+          <td><span class="pill" style="background:#fee2e2;color:#991b1b;">False</span></td>
+        </tr>
+        <tr>
+          <td>India's decline is due to poverty</td>
+          <td>India's GDP score (0.755) is higher than Pakistan and Nepal — Social Support is the gap</td>
+          <td><span class="pill" style="background:#fee2e2;color:#991b1b;">False</span></td>
+        </tr>
+        <tr>
+          <td>Less corruption = much happier</td>
+          <td>Moderate correlation (r=0.398 Pearson, 0.273 Spearman) — real but not dominant</td>
+          <td><span class="pill pill-mid">Partly true</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Limitations -->
+  <div class="card">
+    <h3>Limitations</h3>
+    <ul style="font-size:13px;line-height:1.9;padding-left:20px;color:#1f2328;">
+      <li><strong>Self-reported data:</strong> Scores rely on respondents' subjective assessment — cultural differences in how happiness is expressed can bias comparisons.</li>
+      <li><strong>Social Support scale change:</strong> The column uses different encoding in 2015–16 vs 2017–19; cross-year comparisons for this column should be treated with caution. This scale shift <em>deflates</em> the pooled Pearson r for Social Support (0.649 pooled vs 0.741–0.777 per year).</li>
+      <li><strong>WHR factor construction:</strong> GDP, Social Support, Health, Freedom, Generosity, and Corruption in this dataset are the WHR's own estimated contributions to the happiness score — not independently measured values. High multicollinearity (VIF 23–34 for the top three) means regression β rankings between them are approximate, not definitive.</li>
+      <li><strong>Cross-sectional, not causal:</strong> Correlations and regression show association, not causation. GDP does not "cause" happiness — both may be driven by governance quality, stability, or other latent variables.</li>
+      <li><strong>Missing countries:</strong> Not all 193 UN member states are covered every year. Somalia appears only from 2016; some small states are absent entirely.</li>
+      <li><strong>5-year window:</strong> 2015–2019 misses the COVID-19 shock and post-2020 recovery, which significantly altered global happiness rankings.</li>
+      <li><strong>Aggregation hides within-country inequality:</strong> A country score represents the average citizen — high-inequality countries (India, Brazil) mask vast internal variation.</li>
+    </ul>
+  </div>
+
+  <!-- Next steps -->
+  <div class="card">
+    <h3>Recommended Next Steps</h3>
+    <table class="stats-table">
+      <thead><tr><th>#</th><th>Action</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Extend dataset to 2020–2023 to include COVID impact</td><td>The 2020–21 dip and recovery pattern is analytically rich and actionable</td></tr>
+        <tr><td>2</td><td>Add Gini coefficient (inequality) as a feature</td><td>High-scoring countries tend to be low-inequality; this dimension is currently unmeasured</td></tr>
+        <tr><td>3</td><td>Build a panel regression (fixed effects by country)</td><td>Removes time-invariant country factors and isolates true within-country year-to-year drivers</td></tr>
+        <tr><td>4</td><td>Investigate India's Social Support decline with sub-national data</td><td>National averages mask state-level variation; urban vs rural social cohesion divergence may explain the pattern</td></tr>
+        <tr><td>5</td><td>Cluster analysis by factor profile</td><td>Group countries by their happiness "recipe" rather than by geography — some countries may share strategies despite different regions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Policymaker recommendations -->
+  <div class="card">
+    <h3>2 Recommendations to a Policymaker</h3>
+    <div style="border-left:4px solid #10b981;padding:14px 18px;background:#f0fdf4;border-radius:0 8px 8px 0;margin-bottom:14px;">
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Recommendation 1 — Invest in Social Infrastructure</div>
+      <p style="font-size:13px;color:#1f2328;">
+        Social Support (β = 0.302, p &lt; 0.0001) is among the strongest independent predictors. Countries that invest in community networks, mental health services, eldercare, and civic institutions see measurable happiness gains. For India specifically, closing the Social Support gap from 0.765 to the South Asian peer average (~1.014) adds approximately <strong>+0.28 score points</strong>, which corresponds roughly to <strong>5–9 rank positions</strong> — not 20–30 (the regression model cannot reliably project large rank jumps).
+      </p>
+    </div>
+    <div style="border-left:4px solid #3b82d4;padding:14px 18px;background:#eff6ff;border-radius:0 8px 8px 0;">
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Recommendation 2 — Measure Happiness Alongside GDP</div>
+      <p style="font-size:13px;color:#1f2328;">
+        India's GDP score grew while its happiness rank fell — proving GDP growth alone is insufficient. Governments should track happiness sub-scores (Social Support, Freedom, Health) annually as formal KPIs alongside economic indicators. The WHR methodology provides a ready-made framework. New Zealand's Wellbeing Budget is a documented example; Bhutan's GNH is a philosophical framework but its own WHR rank has fluctuated — this dataset does not support a blanket endorsement of Bhutan's approach.
+      </p>
+    </div>
+  </div>
+
+
+  <div class="footer">
+    Analysis performed with Python · Report rendered in HTML/CSS &nbsp;|&nbsp; Data: World Happiness Report 2015–2019 &nbsp;|&nbsp; Made with IBM Bob
+  </div>
+  </div><!-- /container -->
+  </div><!-- /centre-content -->
+
+  <!-- ══ RIGHT PANEL ════════════════════════════════════════════════════════ -->
+  <aside class="right-panel">
+
+    <!-- Student card -->
+    <div class="rp-card">
+      <div class="rp-card-title">👤 Student</div>
+      <div class="rp-row"><span class="rk">Name</span><span class="rv">Jonathan Fernandes</span></div>
+      <div class="rp-row"><span class="rk">Roll</span><span class="rv">26250142</span></div>
+      <div class="rp-row"><span class="rk">Branch</span><span class="rv">MCA</span></div>
+      <div class="rp-row"><span class="rk">Year</span><span class="rv">1st Year</span></div>
+      <div class="rp-row"><span class="rk">College</span><span class="rv">St. Aloysius</span></div>
+      <div class="rp-row" style="border-bottom:none;"><span class="rk">Date</span><span class="rv">19/12/2026</span></div>
+    </div>
+
+    <!-- Project card -->
+    <div class="rp-card">
+      <div class="rp-card-title">📁 Project</div>
+      <div class="rp-row" style="flex-direction:column;gap:3px;border-bottom:none;">
+        <span style="font-size:12px;font-weight:700;color:#e0e7ff;line-height:1.4;">
+          World Happiness: Can money buy happiness?</span>
+      </div>
+      <div class="rp-desc">
+        An analysis of the World Happiness Report 2015–2019 covering ~156 countries per year.
+        Using statistical tests (ANOVA, regression, permutation) and visualisations, the project
+        identifies which of the six factors — GDP, Social Support, Health, Freedom, Generosity,
+        and Corruption — best explains national happiness scores, and tracks India's five-year
+        decline against its South Asian peers.
+      </div>
+      <div class="rp-row" style="margin-top:10px;border-bottom:none;">
+        <span class="rk">Data Source</span><span class="rv">Kaggle</span>
+      </div>
+      <a class="rp-link"
+         href="https://www.kaggle.com/datasets/unsdsn/world-happiness"
+         target="_blank">
+        kaggle.com/datasets/unsdsn/<br>world-happiness ↗
+      </a>
+    </div>
+
+    <!-- Quick-stats card -->
+    <div class="rp-card">
+      <div class="rp-card-title">📊 Key Numbers</div>
+      <div class="rp-row"><span class="rk">Total rows</span><span class="rv">782</span></div>
+      <div class="rp-row"><span class="rk">Countries</span><span class="rv">164</span></div>
+      <div class="rp-row"><span class="rk">Years</span><span class="rv">2015–2019</span></div>
+      <div class="rp-row"><span class="rk">Regions</span><span class="rv">10</span></div>
+      <div class="rp-row"><span class="rk">India 2015</span><span class="rv">Rank 117</span></div>
+      <div class="rp-row"><span class="rk">India 2019</span><span class="rv">Rank 140</span></div>
+      <div class="rp-row"><span class="rk">Top predictor</span><span class="rv">Social Support</span></div>
+      <div class="rp-row" style="border-bottom:none;"><span class="rk">Model R²</span><span class="rv">0.779</span></div>
+    </div>
+
+  </aside>
+
+</div><!-- /panels -->
+</div><!-- /page-shell -->
+
+<script>
+/* Sidebar: highlight on click AND on scroll (window scrolls, not .centre-content) */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  var items = links.map(function(l){
+    return {link:l, el:document.getElementById(l.getAttribute('data-target'))};
+  }).filter(function(x){ return x.el; });
+  var locked = false, lockTimer = null;
+
+  function setActive(link){
+    links.forEach(function(l){ l.classList.toggle('active', l === link); });
+    var nav = document.querySelector('.left-nav');
+    if(nav && link){ var r = link.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if(r.top < n.top || r.bottom > n.bottom) link.scrollIntoView({block:'nearest'}); }
+  }
+  function spy(){
+    if(locked) return;
+    var y = window.innerHeight * 0.30, current = items[0];
+    items.forEach(function(it){ if(it.el.getBoundingClientRect().top <= y) current = it; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4)
+      current = items[items.length-1];                    /* bottom of page -> last group */
+    setActive(current.link);
+  }
+  links.forEach(function(l){
+    l.addEventListener('click', function(e){
+      var it = items.filter(function(x){ return x.link === l; })[0];
+      if(!it) return;
+      e.preventDefault();
+      setActive(l);                                       /* highlight immediately */
+      locked = true; clearTimeout(lockTimer);
+      it.el.scrollIntoView({behavior:'smooth', block:'start'});
+      if(history.replaceState) history.replaceState(null,'','#'+it.el.id);
+      lockTimer = setTimeout(function(){ locked = false; spy(); }, 900);
+    });
+  });
+  window.addEventListener('scroll', spy, {passive:true});
+  window.addEventListener('resize', spy);
+  if('onscrollend' in window) window.addEventListener('scrollend', function(){ locked=false; spy(); });
+  var h = location.hash.slice(1), start = items.filter(function(x){return x.el.id===h;})[0];
+  if(start) setActive(start.link); else spy();
+})();
+</script>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     AI ASSISTANT — fixed chat UI
+     Uses the OpenAI Chat Completions API (key entered by user, never stored)
+════════════════════════════════════════════════════════════════════ -->
+<style>
+/* ── Floating button ── */
+#ai-fab {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  border: none; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(30,80,180,.55);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s, box-shadow .2s;
+}
+#ai-fab:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(30,80,180,.75); }
+#ai-fab svg { width: 26px; height: 26px; fill: #fff; }
+
+/* ── Chat panel ── */
+#ai-panel {
+  position: fixed; bottom: 100px; right: 24px; z-index: 9998;
+  width: 380px; max-height: 580px;
+  background: rgba(8, 20, 48, 0.97);
+  border: 1px solid rgba(59,130,246,.35);
+  border-radius: 18px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 8px 40px rgba(0,0,0,.55);
+  overflow: hidden;
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  transition: opacity .2s, transform .2s;
+}
+#ai-panel.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+
+/* header */
+#ai-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 12px;
+  background: linear-gradient(90deg, #0d2b4a 0%, #1a3f6f 100%);
+  border-bottom: 1px solid rgba(59,130,246,.25);
+}
+#ai-header .ai-title {
+  font-size: 14px; font-weight: 700; color: #93c5fd; letter-spacing: .02em;
+}
+#ai-header .ai-sub {
+  font-size: 11px; color: #5a8aaa; margin-top: 1px;
+}
+#ai-close {
+  background: none; border: none; cursor: pointer; color: #5a8aaa;
+  font-size: 20px; line-height: 1; padding: 0 2px;
+  transition: color .15s;
+}
+#ai-close:hover { color: #93c5fd; }
+
+/* API key gate */
+#ai-key-gate {
+  padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+#ai-key-gate p {
+  font-size: 12px; color: #7fb3d3; line-height: 1.6; margin: 0;
+}
+#ai-key-input {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  border: 1px solid rgba(59,130,246,.35);
+  background: rgba(255,255,255,.06); color: #cce4f7;
+  font-size: 13px; outline: none;
+  transition: border-color .15s;
+  box-sizing: border-box;
+}
+#ai-key-input:focus { border-color: #3b82f6; }
+#ai-key-input::placeholder { color: #3d6b8c; }
+#ai-key-btn {
+  padding: 9px 0; border-radius: 9px; border: none; cursor: pointer;
+  background: linear-gradient(90deg, #1e3a5f, #3b82f6);
+  color: #fff; font-size: 13px; font-weight: 700;
+  transition: opacity .15s;
+}
+#ai-key-btn:hover { opacity: .88; }
+.ai-key-err {
+  font-size: 11.5px; color: #f87171; margin-top: -4px; display: none;
+}
+
+/* Chat messages */
+#ai-messages {
+  flex: 1; overflow-y: auto; padding: 14px 14px 8px;
+  display: flex; flex-direction: column; gap: 10px;
+  scrollbar-width: thin; scrollbar-color: #1e3a5f transparent;
+}
+#ai-messages::-webkit-scrollbar { width: 4px; }
+#ai-messages::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 2px; }
+
+.msg {
+  max-width: 88%; padding: 9px 13px; border-radius: 13px;
+  font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+.msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: #e0eeff; border-bottom-right-radius: 4px;
+}
+.msg.ai {
+  align-self: flex-start;
+  background: rgba(255,255,255,.07);
+  color: #cce4f7; border: 1px solid rgba(59,130,246,.18);
+  border-bottom-left-radius: 4px;
+}
+.msg.ai.typing { color: #5a8aaa; font-style: italic; }
+
+/* Suggested chips */
+#ai-chips {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px;
+}
+.chip {
+  font-size: 11px; padding: 5px 10px; border-radius: 20px; cursor: pointer;
+  background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.25);
+  color: #7fb3d3; transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.chip:hover { background: rgba(59,130,246,.25); color: #93c5fd; }
+
+/* Input row */
+#ai-input-row {
+  display: flex; gap: 8px; padding: 10px 14px 14px;
+  border-top: 1px solid rgba(59,130,246,.15);
+}
+#ai-input {
+  flex: 1; padding: 9px 12px; border-radius: 10px; resize: none;
+  border: 1px solid rgba(59,130,246,.30);
+  background: rgba(255,255,255,.06); color: #cce4f7;
+  font-size: 13px; font-family: inherit; outline: none;
+  min-height: 36px; max-height: 100px; line-height: 1.4;
+  transition: border-color .15s;
+  box-sizing: border-box;
+}
+#ai-input:focus { border-color: #3b82f6; }
+#ai-input::placeholder { color: #3d6b8c; }
+#ai-send {
+  width: 38px; height: 38px; border-radius: 10px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #1e3a5f, #3b82f6);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; align-self: flex-end;
+  transition: opacity .15s;
+}
+#ai-send:hover { opacity: .85; }
+#ai-send svg { width: 18px; height: 18px; fill: #fff; }
+#ai-send:disabled { opacity: .4; cursor: default; }
+
+/* Reset key link */
+#ai-reset-key {
+  font-size: 11px; color: #3d6b8c; background: none; border: none;
+  cursor: pointer; padding: 4px 14px 10px; text-align: left;
+  transition: color .15s;
+}
+#ai-reset-key:hover { color: #60a5fa; }
+
+@media (max-width: 440px) {
+  #ai-panel { width: calc(100vw - 20px); right: 10px; bottom: 90px; }
+}
+</style>
+
+<!-- Floating action button -->
+<button id="ai-fab" title="Ask AI about the data" aria-label="Open AI Assistant">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.67 1.19 5.07 3.09 6.77L4 22l4.36-1.42A10.01 10.01 0 0 0 12 21c5.52 0 10-4.03 10-9S17.52 2 12 2zm1 14H7v-2h6v2zm3-4H7V10h9v2z"/></svg>
+</button>
+
+<!-- Chat panel -->
+<div id="ai-panel" class="hidden" role="dialog" aria-label="AI Assistant">
+
+  <!-- Header -->
+  <div id="ai-header">
+    <div>
+      <div class="ai-title">🤖 AI Assistant</div>
+      <div class="ai-sub">Ask anything about this data &amp; analysis</div>
+    </div>
+    <button id="ai-close" aria-label="Close">×</button>
+  </div>
+
+  <!-- API key gate (shown first) -->
+  <div id="ai-key-gate">
+    <p>Enter your <strong style="color:#93c5fd;">OpenAI API key</strong> to enable the assistant.
+       The key is used only for this session and is never stored or sent anywhere except directly to OpenAI.</p>
+    <input id="ai-key-input" type="password" placeholder="sk-…  Paste your API key here" autocomplete="off" spellcheck="false"/>
+    <button id="ai-key-btn">Unlock Assistant →</button>
+    <span class="ai-key-err" id="ai-key-err">Invalid key — must start with "sk-". Try again.</span>
+  </div>
+
+  <!-- Chat area (hidden until key entered) -->
+  <div id="ai-chat" style="display:none;flex-direction:column;flex:1;overflow:hidden;display:none;">
+    <div id="ai-messages">
+      <div class="msg ai">👋 Hi! I know this dataset inside-out — 782 rows, 164 countries, 2015–2019. Ask me anything about the analysis, the numbers, or India's happiness trend.</div>
+    </div>
+
+    <!-- Suggested questions -->
+    <div id="ai-chips">
+      <span class="chip" data-q="Why did India's rank fall from 117 to 140?">India's decline</span>
+      <span class="chip" data-q="Which factor is the strongest predictor of happiness and why?">Top predictor</span>
+      <span class="chip" data-q="Is GDP or Social Support more important for happiness?">GDP vs Social Support</span>
+      <span class="chip" data-q="Why is Generosity not statistically significant in 2019?">Generosity non-finding</span>
+      <span class="chip" data-q="What does the permutation test result mean?">Permutation test</span>
+      <span class="chip" data-q="Explain the multicollinearity issue in this dataset">Multicollinearity</span>
+    </div>
+
+    <button id="ai-reset-key">🔑 Change API key</button>
+
+    <div id="ai-input-row">
+      <textarea id="ai-input" rows="1" placeholder="Ask about the data or analysis…" spellcheck="false"></textarea>
+      <button id="ai-send" title="Send">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  /* ── state ── */
+  var apiKey = '';
+  var history = [];   /* OpenAI message history for multi-turn */
+
+  /* ── system context ── */
+  var SYSTEM = [
+    'You are an AI assistant embedded in a World Happiness Report 2015-2019 analysis report.',
+    'Dataset: 782 rows, 164 unique countries, 10 regions, 5 years (2015-2019).',
+    'Key numbers (all from code, not typed):',
+    '  - Regression (z-scored X & y, 2019): Social Support β=0.302 (p<0.001), GDP β=0.278 (p=0.001), Health β=0.235 (p=0.002), Freedom β=0.187 (p<0.001), Corruption β=0.083 (p=0.075 — NOT significant), Generosity β=0.042 (p=0.327 — NOT significant). R²=0.779.',
+    '  - Correlations 2019: GDP-Score r=0.794, Health-Score r=0.780, Social Support-Score r=0.777, Freedom r=0.567, Corruption r=0.386, Generosity r=0.076 (p=0.347).',
+    '  - GDP-Health r=0.835 (2019), exceeds |r|>0.8 every year (0.816-0.866). Pooled r=0.788 (lower due to Social Support scale shift). VIF: Health 34.3, Social Support 31.7, GDP 23.4.',
+    '  - India: rank 117 (2015) → 140 (2019). Score 4.565 → 4.015. Social Support 0.765 in 2019 (lowest in group). SS scale changes 2015-16 vs 2017-19 (not comparable). Within 2017-19 India SS was flat (0.754→0.747→0.765).',
+    '  - Bangladesh ahead of India every year 2015-2019 (gaps +0.13 to +0.44 pts). Bangladesh also declined. Pakistan ROSE from rank 81 to 67 (5.19→5.65). China rank fell 84→93.',
+    '  - Region ANOVA: F=26.09, η²=0.617, p<0.0001. Western Europe mean 6.842, Sub-Saharan Africa 4.300 (n=40), gap=2.542. SSA is 1.107 below global mean (5.407).',
+    '  - Paired t-test 2015 vs 2019: mean diff=+0.057, 95% CI [-0.024, 0.137], p=0.171 (not significant), Cohen d=0.112.',
+    '  - Bootstrap 95% CI for 2019 median: [5.203, 5.673] (median=5.380, 10,000 resamples).',
+    '  - Permutation test (top vs bottom GDP tercile): obs diff=2.046, p<0.0001 (10,000 shuffles, n=52 each).',
+    '  - Lowest score: Central African Republic 2.693 (2017). Highest: Finland 7.769 (2019).',
+    '  - Benin rank change: 155→102 (+53). Ivory Coast: 151→99 (+52). Honduras: 105→59 (+46). Venezuela: 23→108 (-85). Zambia: 85→138 (-53).',
+    '  - Closing India SS gap from 0.765 to SA avg (~1.014) ≈ +0.28 score points ≈ 5-9 rank positions (not 20-30).',
+    '  - WHR factors are the model\'s own sub-score decompositions, not independent measurements.',
+    '  - Social Support scale DEFLATES pooled correlation (0.649 pooled vs 0.741-0.777 per year).',
+    '  - Pooled Generosity correlation appears significant due to repeated countries (n=782 pooled vs 156 in 2019).',
+    'Answer questions about the data, methodology, statistics, and findings.',
+    'Be concise but precise. When quoting numbers, use the values above.',
+    'If asked something outside this dataset, say so and offer to help with what is available.',
+  ].join(' ');
+
+  /* ── elements ── */
+  var fab      = document.getElementById('ai-fab');
+  var panel    = document.getElementById('ai-panel');
+  var closeBtn = document.getElementById('ai-close');
+  var keyGate  = document.getElementById('ai-key-gate');
+  var keyInput = document.getElementById('ai-key-input');
+  var keyBtn   = document.getElementById('ai-key-btn');
+  var keyErr   = document.getElementById('ai-key-err');
+  var chat     = document.getElementById('ai-chat');
+  var messages = document.getElementById('ai-messages');
+  var input    = document.getElementById('ai-input');
+  var sendBtn  = document.getElementById('ai-send');
+  var chips    = document.querySelectorAll('.chip');
+  var resetKey = document.getElementById('ai-reset-key');
+
+  /* ── open / close ── */
+  fab.addEventListener('click', function(){ panel.classList.toggle('hidden'); });
+  closeBtn.addEventListener('click', function(){ panel.classList.add('hidden'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') panel.classList.add('hidden');
+  });
+
+  /* ── API key unlock ── */
+  keyBtn.addEventListener('click', unlockWithKey);
+  keyInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); unlockWithKey(); }});
+
+  function unlockWithKey(){
+    var k = keyInput.value.trim();
+    if(!k.startsWith('sk-') || k.length < 20){
+      keyErr.style.display = 'block'; return;
+    }
+    keyErr.style.display = 'none';
+    apiKey = k;
+    keyGate.style.display = 'none';
+    chat.style.display = 'flex';
+    input.focus();
+  }
+
+  /* ── reset key ── */
+  resetKey.addEventListener('click', function(){
+    apiKey = ''; history = [];
+    chat.style.display = 'none';
+    keyGate.style.display = 'flex';
+    keyInput.value = '';
+  });
+
+  /* ── chip click ── */
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var q = c.getAttribute('data-q');
+      if(q){ input.value = q; sendMessage(); }
+    });
+  });
+
+  /* ── send on Enter (Shift+Enter = newline) ── */
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+  });
+  sendBtn.addEventListener('click', sendMessage);
+
+  /* ── auto-resize textarea ── */
+  input.addEventListener('input', function(){
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+  });
+
+  /* ── send message ── */
+  function sendMessage(){
+    var text = input.value.trim();
+    if(!text || !apiKey) return;
+    input.value = ''; input.style.height = 'auto';
+    sendBtn.disabled = true;
+
+    addMsg('user', text);
+    history.push({ role:'user', content: text });
+
+    var typingEl = addMsg('ai', '…', true);
+    scrollBottom();
+
+    var payload = {
+      model: 'gpt-4o-mini',
+      messages: [{ role:'system', content: SYSTEM }].concat(history),
+      max_tokens: 600,
+      temperature: 0.3
+    };
+
+    fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){
+      if(!r.ok) return r.json().then(function(e){ throw new Error(e.error ? e.error.message : 'API error '+r.status); });
+      return r.json();
+    })
+    .then(function(data){
+      var reply = data.choices[0].message.content.trim();
+      typingEl.classList.remove('typing');
+      typingEl.textContent = reply;
+      history.push({ role:'assistant', content: reply });
+      /* keep context window manageable: trim to last 10 turns */
+      if(history.length > 20) history = history.slice(history.length - 20);
+    })
+    .catch(function(err){
+      typingEl.classList.remove('typing');
+      typingEl.style.color = '#f87171';
+      typingEl.textContent = '⚠ ' + err.message;
+      /* remove last user msg from history if request failed */
+      if(history.length && history[history.length-1].role === 'user') history.pop();
+    })
+    .finally(function(){
+      sendBtn.disabled = false;
+      scrollBottom();
+    });
+  }
+
+  /* ── helpers ── */
+  function addMsg(role, text, isTyping){
+    var el = document.createElement('div');
+    el.className = 'msg ' + role + (isTyping ? ' typing' : '');
+    el.textContent = text;
+    messages.appendChild(el);
+    scrollBottom();
+    return el;
+  }
+  function scrollBottom(){
+    messages.scrollTop = messages.scrollHeight;
+  }
+})();
+</script>
+
+</body>
+</html>

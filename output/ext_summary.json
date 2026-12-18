@@ -1,0 +1,1366 @@
+{
+  "unique_countries_fixed": 164,
+  "bootstrap_ci_2019_median": {
+    "lower": 5.203,
+    "upper": 5.673,
+    "median": 5.38
+  },
+  "permutation_gdp_tercile": {
+    "obs_diff": 2.046,
+    "p": 0.0,
+    "n_top": 52,
+    "n_bottom": 52
+  },
+  "rank_change": [
+    {
+      "Country": "Benin",
+      "Rank15": 155,
+      "Rank19": 102,
+      "RankChange": 53,
+      "ScoreChange": 1.543
+    },
+    {
+      "Country": "Ivory Coast",
+      "Rank15": 151,
+      "Rank19": 99,
+      "RankChange": 52,
+      "ScoreChange": 1.289
+    },
+    {
+      "Country": "Honduras",
+      "Rank15": 105,
+      "Rank19": 59,
+      "RankChange": 46,
+      "ScoreChange": 1.072
+    },
+    {
+      "Country": "Hungary",
+      "Rank15": 104,
+      "Rank19": 62,
+      "RankChange": 42,
+      "ScoreChange": 0.958
+    },
+    {
+      "Country": "Gabon",
+      "Rank15": 143,
+      "Rank19": 104,
+      "RankChange": 39,
+      "ScoreChange": 0.903
+    },
+    {
+      "Country": "Romania",
+      "Rank15": 86,
+      "Rank19": 48,
+      "RankChange": 38,
+      "ScoreChange": 0.946
+    },
+    {
+      "Country": "Burkina Faso",
+      "Rank15": 152,
+      "Rank19": 115,
+      "RankChange": 37,
+      "ScoreChange": 1.0
+    },
+    {
+      "Country": "Cameroon",
+      "Rank15": 133,
+      "Rank19": 96,
+      "RankChange": 37,
+      "ScoreChange": 0.792
+    },
+    {
+      "Country": "Bulgaria",
+      "Rank15": 134,
+      "Rank19": 97,
+      "RankChange": 37,
+      "ScoreChange": 0.793
+    },
+    {
+      "Country": "Latvia",
+      "Rank15": 89,
+      "Rank19": 53,
+      "RankChange": 36,
+      "ScoreChange": 0.842
+    },
+    {
+      "Country": "Cambodia",
+      "Rank15": 145,
+      "Rank19": 109,
+      "RankChange": 36,
+      "ScoreChange": 0.881
+    },
+    {
+      "Country": "Congo (Brazzaville)",
+      "Rank15": 139,
+      "Rank19": 103,
+      "RankChange": 36,
+      "ScoreChange": 0.823
+    },
+    {
+      "Country": "Tajikistan",
+      "Rank15": 106,
+      "Rank19": 74,
+      "RankChange": 32,
+      "ScoreChange": 0.681
+    },
+    {
+      "Country": "Guinea",
+      "Rank15": 150,
+      "Rank19": 118,
+      "RankChange": 32,
+      "ScoreChange": 0.878
+    },
+    {
+      "Country": "Senegal",
+      "Rank15": 142,
+      "Rank19": 111,
+      "RankChange": 31,
+      "ScoreChange": 0.777
+    },
+    {
+      "Country": "Niger",
+      "Rank15": 144,
+      "Rank19": 114,
+      "RankChange": 30,
+      "ScoreChange": 0.783
+    },
+    {
+      "Country": "Kosovo",
+      "Rank15": 69,
+      "Rank19": 46,
+      "RankChange": 23,
+      "ScoreChange": 0.511
+    },
+    {
+      "Country": "Portugal",
+      "Rank15": 88,
+      "Rank19": 66,
+      "RankChange": 22,
+      "ScoreChange": 0.591
+    },
+    {
+      "Country": "Philippines",
+      "Rank15": 90,
+      "Rank19": 69,
+      "RankChange": 21,
+      "ScoreChange": 0.558
+    },
+    {
+      "Country": "Nepal",
+      "Rank15": 121,
+      "Rank19": 100,
+      "RankChange": 21,
+      "ScoreChange": 0.399
+    },
+    {
+      "Country": "Dominican Republic",
+      "Rank15": 98,
+      "Rank19": 77,
+      "RankChange": 21,
+      "ScoreChange": 0.54
+    },
+    {
+      "Country": "Greece",
+      "Rank15": 102,
+      "Rank19": 82,
+      "RankChange": 20,
+      "ScoreChange": 0.43
+    },
+    {
+      "Country": "Poland",
+      "Rank15": 60,
+      "Rank19": 40,
+      "RankChange": 20,
+      "ScoreChange": 0.391
+    },
+    {
+      "Country": "Togo",
+      "Rank15": 158,
+      "Rank19": 139,
+      "RankChange": 19,
+      "ScoreChange": 1.246
+    },
+    {
+      "Country": "Bosnia and Herzegovina",
+      "Rank15": 96,
+      "Rank19": 78,
+      "RankChange": 18,
+      "ScoreChange": 0.437
+    },
+    {
+      "Country": "Cyprus",
+      "Rank15": 67,
+      "Rank19": 49,
+      "RankChange": 18,
+      "ScoreChange": 0.357
+    },
+    {
+      "Country": "Estonia",
+      "Rank15": 73,
+      "Rank19": 55,
+      "RankChange": 18,
+      "ScoreChange": 0.464
+    },
+    {
+      "Country": "Chad",
+      "Rank15": 149,
+      "Rank19": 132,
+      "RankChange": 17,
+      "ScoreChange": 0.683
+    },
+    {
+      "Country": "Mongolia",
+      "Rank15": 100,
+      "Rank19": 83,
+      "RankChange": 17,
+      "ScoreChange": 0.411
+    },
+    {
+      "Country": "Serbia",
+      "Rank15": 87,
+      "Rank19": 70,
+      "RankChange": 17,
+      "ScoreChange": 0.48
+    },
+    {
+      "Country": "Ghana",
+      "Rank15": 114,
+      "Rank19": 98,
+      "RankChange": 16,
+      "ScoreChange": 0.363
+    },
+    {
+      "Country": "Guatemala",
+      "Rank15": 43,
+      "Rank19": 27,
+      "RankChange": 16,
+      "ScoreChange": 0.313
+    },
+    {
+      "Country": "Malta",
+      "Rank15": 37,
+      "Rank19": 22,
+      "RankChange": 15,
+      "ScoreChange": 0.424
+    },
+    {
+      "Country": "Italy",
+      "Rank15": 50,
+      "Rank19": 36,
+      "RankChange": 14,
+      "ScoreChange": 0.275
+    },
+    {
+      "Country": "Mauritius",
+      "Rank15": 71,
+      "Rank19": 57,
+      "RankChange": 14,
+      "ScoreChange": 0.411
+    },
+    {
+      "Country": "Lithuania",
+      "Rank15": 56,
+      "Rank19": 42,
+      "RankChange": 14,
+      "ScoreChange": 0.316
+    },
+    {
+      "Country": "Pakistan",
+      "Rank15": 81,
+      "Rank19": 67,
+      "RankChange": 14,
+      "ScoreChange": 0.459
+    },
+    {
+      "Country": "Taiwan",
+      "Rank15": 38,
+      "Rank19": 25,
+      "RankChange": 13,
+      "ScoreChange": 0.148
+    },
+    {
+      "Country": "Burundi",
+      "Rank15": 157,
+      "Rank19": 145,
+      "RankChange": 12,
+      "ScoreChange": 0.87
+    },
+    {
+      "Country": "Bahrain",
+      "Rank15": 49,
+      "Rank19": 37,
+      "RankChange": 12,
+      "ScoreChange": 0.239
+    },
+    {
+      "Country": "Nicaragua",
+      "Rank15": 57,
+      "Rank19": 45,
+      "RankChange": 12,
+      "ScoreChange": 0.277
+    },
+    {
+      "Country": "Lebanon",
+      "Rank15": 103,
+      "Rank19": 91,
+      "RankChange": 12,
+      "ScoreChange": 0.358
+    },
+    {
+      "Country": "Slovenia",
+      "Rank15": 55,
+      "Rank19": 44,
+      "RankChange": 11,
+      "ScoreChange": 0.27
+    },
+    {
+      "Country": "Georgia",
+      "Rank15": 130,
+      "Rank19": 119,
+      "RankChange": 11,
+      "ScoreChange": 0.222
+    },
+    {
+      "Country": "Armenia",
+      "Rank15": 127,
+      "Rank19": 116,
+      "RankChange": 11,
+      "ScoreChange": 0.209
+    },
+    {
+      "Country": "Czech Republic",
+      "Rank15": 31,
+      "Rank19": 20,
+      "RankChange": 11,
+      "ScoreChange": 0.347
+    },
+    {
+      "Country": "Mali",
+      "Rank15": 138,
+      "Rank19": 128,
+      "RankChange": 10,
+      "ScoreChange": 0.395
+    },
+    {
+      "Country": "Montenegro",
+      "Rank15": 82,
+      "Rank19": 73,
+      "RankChange": 9,
+      "ScoreChange": 0.331
+    },
+    {
+      "Country": "Jamaica",
+      "Rank15": 65,
+      "Rank19": 56,
+      "RankChange": 9,
+      "ScoreChange": 0.181
+    },
+    {
+      "Country": "North Macedonia",
+      "Rank15": 93,
+      "Rank19": 84,
+      "RankChange": 9,
+      "ScoreChange": 0.267
+    },
+    {
+      "Country": "Germany",
+      "Rank15": 26,
+      "Rank19": 17,
+      "RankChange": 9,
+      "ScoreChange": 0.235
+    },
+    {
+      "Country": "Slovakia",
+      "Rank15": 45,
+      "Rank19": 38,
+      "RankChange": 7,
+      "ScoreChange": 0.203
+    },
+    {
+      "Country": "South Africa",
+      "Rank15": 113,
+      "Rank19": 106,
+      "RankChange": 7,
+      "ScoreChange": 0.08
+    },
+    {
+      "Country": "Syria",
+      "Rank15": 156,
+      "Rank19": 149,
+      "RankChange": 7,
+      "ScoreChange": 0.456
+    },
+    {
+      "Country": "Saudi Arabia",
+      "Rank15": 35,
+      "Rank19": 28,
+      "RankChange": 7,
+      "ScoreChange": -0.036
+    },
+    {
+      "Country": "El Salvador",
+      "Rank15": 42,
+      "Rank19": 35,
+      "RankChange": 7,
+      "ScoreChange": 0.123
+    },
+    {
+      "Country": "Spain",
+      "Rank15": 36,
+      "Rank19": 30,
+      "RankChange": 6,
+      "ScoreChange": 0.025
+    },
+    {
+      "Country": "UK",
+      "Rank15": 21,
+      "Rank19": 15,
+      "RankChange": 6,
+      "ScoreChange": 0.187
+    },
+    {
+      "Country": "France",
+      "Rank15": 29,
+      "Rank19": 24,
+      "RankChange": 5,
+      "ScoreChange": 0.017
+    },
+    {
+      "Country": "Finland",
+      "Rank15": 6,
+      "Rank19": 1,
+      "RankChange": 5,
+      "ScoreChange": 0.363
+    },
+    {
+      "Country": "Uganda",
+      "Rank15": 141,
+      "Rank19": 136,
+      "RankChange": 5,
+      "ScoreChange": 0.258
+    },
+    {
+      "Country": "Madagascar",
+      "Rank15": 147,
+      "Rank19": 143,
+      "RankChange": 4,
+      "ScoreChange": 0.252
+    },
+    {
+      "Country": "Kenya",
+      "Rank15": 125,
+      "Rank19": 121,
+      "RankChange": 4,
+      "ScoreChange": 0.09
+    },
+    {
+      "Country": "Luxembourg",
+      "Rank15": 17,
+      "Rank19": 14,
+      "RankChange": 3,
+      "ScoreChange": 0.144
+    },
+    {
+      "Country": "Austria",
+      "Rank15": 13,
+      "Rank19": 10,
+      "RankChange": 3,
+      "ScoreChange": 0.046
+    },
+    {
+      "Country": "Morocco",
+      "Rank15": 92,
+      "Rank19": 89,
+      "RankChange": 3,
+      "ScoreChange": 0.195
+    },
+    {
+      "Country": "Uzbekistan",
+      "Rank15": 44,
+      "Rank19": 41,
+      "RankChange": 3,
+      "ScoreChange": 0.171
+    },
+    {
+      "Country": "Northern Cyprus",
+      "Rank15": 66,
+      "Rank19": 64,
+      "RankChange": 2,
+      "ScoreChange": 0.023
+    },
+    {
+      "Country": "Sri Lanka",
+      "Rank15": 132,
+      "Rank19": 130,
+      "RankChange": 2,
+      "ScoreChange": 0.095
+    },
+    {
+      "Country": "Rwanda",
+      "Rank15": 154,
+      "Rank19": 152,
+      "RankChange": 2,
+      "ScoreChange": -0.131
+    },
+    {
+      "Country": "Trinidad and Tobago",
+      "Rank15": 41,
+      "Rank19": 39,
+      "RankChange": 2,
+      "ScoreChange": 0.024
+    },
+    {
+      "Country": "Mauritania",
+      "Rank15": 124,
+      "Rank19": 122,
+      "RankChange": 2,
+      "ScoreChange": 0.054
+    },
+    {
+      "Country": "Ireland",
+      "Rank15": 18,
+      "Rank19": 16,
+      "RankChange": 2,
+      "ScoreChange": 0.081
+    },
+    {
+      "Country": "Netherlands",
+      "Rank15": 7,
+      "Rank19": 5,
+      "RankChange": 2,
+      "ScoreChange": 0.11
+    },
+    {
+      "Country": "Belgium",
+      "Rank15": 19,
+      "Rank19": 18,
+      "RankChange": 1,
+      "ScoreChange": -0.014
+    },
+    {
+      "Country": "New Zealand",
+      "Rank15": 9,
+      "Rank19": 8,
+      "RankChange": 1,
+      "ScoreChange": 0.021
+    },
+    {
+      "Country": "Chile",
+      "Rank15": 27,
+      "Rank19": 26,
+      "RankChange": 1,
+      "ScoreChange": -0.226
+    },
+    {
+      "Country": "Norway",
+      "Rank15": 4,
+      "Rank19": 3,
+      "RankChange": 1,
+      "ScoreChange": 0.032
+    },
+    {
+      "Country": "Denmark",
+      "Rank15": 3,
+      "Rank19": 2,
+      "RankChange": 1,
+      "ScoreChange": 0.073
+    },
+    {
+      "Country": "Sweden",
+      "Rank15": 8,
+      "Rank19": 7,
+      "RankChange": 1,
+      "ScoreChange": -0.021
+    },
+    {
+      "Country": "Costa Rica",
+      "Rank15": 12,
+      "Rank19": 12,
+      "RankChange": 0,
+      "ScoreChange": -0.059
+    },
+    {
+      "Country": "Afghanistan",
+      "Rank15": 153,
+      "Rank19": 154,
+      "RankChange": -1,
+      "ScoreChange": -0.372
+    },
+    {
+      "Country": "Qatar",
+      "Rank15": 28,
+      "Rank19": 29,
+      "RankChange": -1,
+      "ScoreChange": -0.237
+    },
+    {
+      "Country": "Australia",
+      "Rank15": 10,
+      "Rank19": 11,
+      "RankChange": -1,
+      "ScoreChange": -0.056
+    },
+    {
+      "Country": "Uruguay",
+      "Rank15": 32,
+      "Rank19": 33,
+      "RankChange": -1,
+      "ScoreChange": -0.192
+    },
+    {
+      "Country": "United Arab Emirates",
+      "Rank15": 20,
+      "Rank19": 21,
+      "RankChange": -1,
+      "ScoreChange": -0.076
+    },
+    {
+      "Country": "Palestine",
+      "Rank15": 108,
+      "Rank19": 110,
+      "RankChange": -2,
+      "ScoreChange": -0.019
+    },
+    {
+      "Country": "Israel",
+      "Rank15": 11,
+      "Rank19": 13,
+      "RankChange": -2,
+      "ScoreChange": -0.139
+    },
+    {
+      "Country": "Comoros",
+      "Rank15": 140,
+      "Rank19": 142,
+      "RankChange": -2,
+      "ScoreChange": 0.017
+    },
+    {
+      "Country": "Ecuador",
+      "Rank15": 48,
+      "Rank19": 50,
+      "RankChange": -2,
+      "ScoreChange": 0.053
+    },
+    {
+      "Country": "Iceland",
+      "Rank15": 2,
+      "Rank19": 4,
+      "RankChange": -2,
+      "ScoreChange": -0.067
+    },
+    {
+      "Country": "Myanmar",
+      "Rank15": 129,
+      "Rank19": 131,
+      "RankChange": -2,
+      "ScoreChange": 0.053
+    },
+    {
+      "Country": "Egypt",
+      "Rank15": 135,
+      "Rank19": 137,
+      "RankChange": -2,
+      "ScoreChange": -0.028
+    },
+    {
+      "Country": "Turkey",
+      "Rank15": 76,
+      "Rank19": 79,
+      "RankChange": -3,
+      "ScoreChange": 0.041
+    },
+    {
+      "Country": "USA",
+      "Rank15": 15,
+      "Rank19": 19,
+      "RankChange": -4,
+      "ScoreChange": -0.227
+    },
+    {
+      "Country": "Canada",
+      "Rank15": 5,
+      "Rank19": 9,
+      "RankChange": -4,
+      "ScoreChange": -0.149
+    },
+    {
+      "Country": "Hong Kong",
+      "Rank15": 72,
+      "Rank19": 76,
+      "RankChange": -4,
+      "ScoreChange": -0.044
+    },
+    {
+      "Country": "Russia",
+      "Rank15": 64,
+      "Rank19": 68,
+      "RankChange": -4,
+      "ScoreChange": -0.068
+    },
+    {
+      "Country": "Switzerland",
+      "Rank15": 1,
+      "Rank19": 6,
+      "RankChange": -5,
+      "ScoreChange": -0.107
+    },
+    {
+      "Country": "Kazakhstan",
+      "Rank15": 54,
+      "Rank19": 60,
+      "RankChange": -6,
+      "ScoreChange": -0.046
+    },
+    {
+      "Country": "Laos",
+      "Rank15": 99,
+      "Rank19": 105,
+      "RankChange": -6,
+      "ScoreChange": -0.08
+    },
+    {
+      "Country": "Sierra Leone",
+      "Rank15": 123,
+      "Rank19": 129,
+      "RankChange": -6,
+      "ScoreChange": -0.133
+    },
+    {
+      "Country": "Panama",
+      "Rank15": 25,
+      "Rank19": 31,
+      "RankChange": -6,
+      "ScoreChange": -0.465
+    },
+    {
+      "Country": "Tanzania",
+      "Rank15": 146,
+      "Rank19": 153,
+      "RankChange": -7,
+      "ScoreChange": -0.55
+    },
+    {
+      "Country": "Congo (Kinshasa)",
+      "Rank15": 120,
+      "Rank19": 127,
+      "RankChange": -7,
+      "ScoreChange": -0.099
+    },
+    {
+      "Country": "South Korea",
+      "Rank15": 47,
+      "Rank19": 54,
+      "RankChange": -7,
+      "ScoreChange": -0.089
+    },
+    {
+      "Country": "Iran",
+      "Rank15": 110,
+      "Rank19": 117,
+      "RankChange": -7,
+      "ScoreChange": -0.138
+    },
+    {
+      "Country": "Peru",
+      "Rank15": 58,
+      "Rank19": 65,
+      "RankChange": -7,
+      "ScoreChange": -0.127
+    },
+    {
+      "Country": "Nigeria",
+      "Rank15": 78,
+      "Rank19": 85,
+      "RankChange": -7,
+      "ScoreChange": -0.003
+    },
+    {
+      "Country": "Central African Republic",
+      "Rank15": 148,
+      "Rank19": 155,
+      "RankChange": -7,
+      "ScoreChange": -0.595
+    },
+    {
+      "Country": "Mexico",
+      "Rank15": 14,
+      "Rank19": 23,
+      "RankChange": -9,
+      "ScoreChange": -0.592
+    },
+    {
+      "Country": "China",
+      "Rank15": 84,
+      "Rank19": 93,
+      "RankChange": -9,
+      "ScoreChange": 0.051
+    },
+    {
+      "Country": "Libya",
+      "Rank15": 63,
+      "Rank19": 72,
+      "RankChange": -9,
+      "ScoreChange": -0.229
+    },
+    {
+      "Country": "Kyrgyzstan",
+      "Rank15": 77,
+      "Rank19": 86,
+      "RankChange": -9,
+      "ScoreChange": -0.025
+    },
+    {
+      "Country": "Paraguay",
+      "Rank15": 53,
+      "Rank19": 63,
+      "RankChange": -10,
+      "ScoreChange": -0.135
+    },
+    {
+      "Country": "Bolivia",
+      "Rank15": 51,
+      "Rank19": 61,
+      "RankChange": -10,
+      "ScoreChange": -0.111
+    },
+    {
+      "Country": "Colombia",
+      "Rank15": 33,
+      "Rank19": 43,
+      "RankChange": -10,
+      "ScoreChange": -0.352
+    },
+    {
+      "Country": "Singapore",
+      "Rank15": 24,
+      "Rank19": 34,
+      "RankChange": -10,
+      "ScoreChange": -0.536
+    },
+    {
+      "Country": "Azerbaijan",
+      "Rank15": 80,
+      "Rank19": 90,
+      "RankChange": -10,
+      "ScoreChange": -0.004
+    },
+    {
+      "Country": "Japan",
+      "Rank15": 46,
+      "Rank19": 58,
+      "RankChange": -12,
+      "ScoreChange": -0.101
+    },
+    {
+      "Country": "Ethiopia",
+      "Rank15": 122,
+      "Rank19": 134,
+      "RankChange": -12,
+      "ScoreChange": -0.226
+    },
+    {
+      "Country": "Kuwait",
+      "Rank15": 39,
+      "Rank19": 51,
+      "RankChange": -12,
+      "ScoreChange": -0.274
+    },
+    {
+      "Country": "Albania",
+      "Rank15": 95,
+      "Rank19": 107,
+      "RankChange": -12,
+      "ScoreChange": -0.24
+    },
+    {
+      "Country": "Croatia",
+      "Rank15": 62,
+      "Rank19": 75,
+      "RankChange": -13,
+      "ScoreChange": -0.327
+    },
+    {
+      "Country": "Iraq",
+      "Rank15": 112,
+      "Rank19": 126,
+      "RankChange": -14,
+      "ScoreChange": -0.24
+    },
+    {
+      "Country": "Yemen",
+      "Rank15": 136,
+      "Rank19": 151,
+      "RankChange": -15,
+      "ScoreChange": -0.697
+    },
+    {
+      "Country": "Bangladesh",
+      "Rank15": 109,
+      "Rank19": 125,
+      "RankChange": -16,
+      "ScoreChange": -0.238
+    },
+    {
+      "Country": "Brazil",
+      "Rank15": 16,
+      "Rank19": 32,
+      "RankChange": -16,
+      "ScoreChange": -0.683
+    },
+    {
+      "Country": "Bhutan",
+      "Rank15": 79,
+      "Rank19": 95,
+      "RankChange": -16,
+      "ScoreChange": -0.171
+    },
+    {
+      "Country": "Argentina",
+      "Rank15": 30,
+      "Rank19": 47,
+      "RankChange": -17,
+      "ScoreChange": -0.488
+    },
+    {
+      "Country": "Turkmenistan",
+      "Rank15": 70,
+      "Rank19": 87,
+      "RankChange": -17,
+      "ScoreChange": -0.301
+    },
+    {
+      "Country": "Tunisia",
+      "Rank15": 107,
+      "Rank19": 124,
+      "RankChange": -17,
+      "ScoreChange": -0.278
+    },
+    {
+      "Country": "Thailand",
+      "Rank15": 34,
+      "Rank19": 52,
+      "RankChange": -18,
+      "ScoreChange": -0.447
+    },
+    {
+      "Country": "Indonesia",
+      "Rank15": 74,
+      "Rank19": 92,
+      "RankChange": -18,
+      "ScoreChange": -0.207
+    },
+    {
+      "Country": "Moldova",
+      "Rank15": 52,
+      "Rank19": 71,
+      "RankChange": -19,
+      "ScoreChange": -0.36
+    },
+    {
+      "Country": "Malawi",
+      "Rank15": 131,
+      "Rank19": 150,
+      "RankChange": -19,
+      "ScoreChange": -0.882
+    },
+    {
+      "Country": "Malaysia",
+      "Rank15": 61,
+      "Rank19": 80,
+      "RankChange": -19,
+      "ScoreChange": -0.431
+    },
+    {
+      "Country": "Vietnam",
+      "Rank15": 75,
+      "Rank19": 94,
+      "RankChange": -19,
+      "ScoreChange": -0.185
+    },
+    {
+      "Country": "Jordan",
+      "Rank15": 82,
+      "Rank19": 101,
+      "RankChange": -19,
+      "ScoreChange": -0.286
+    },
+    {
+      "Country": "Algeria",
+      "Rank15": 68,
+      "Rank19": 88,
+      "RankChange": -20,
+      "ScoreChange": -0.394
+    },
+    {
+      "Country": "Botswana",
+      "Rank15": 128,
+      "Rank19": 148,
+      "RankChange": -20,
+      "ScoreChange": -0.844
+    },
+    {
+      "Country": "Belarus",
+      "Rank15": 59,
+      "Rank19": 81,
+      "RankChange": -22,
+      "ScoreChange": -0.49
+    },
+    {
+      "Country": "Ukraine",
+      "Rank15": 111,
+      "Rank19": 133,
+      "RankChange": -22,
+      "ScoreChange": -0.349
+    },
+    {
+      "Country": "India",
+      "Rank15": 117,
+      "Rank19": 140,
+      "RankChange": -23,
+      "ScoreChange": -0.55
+    },
+    {
+      "Country": "Liberia",
+      "Rank15": 116,
+      "Rank19": 141,
+      "RankChange": -25,
+      "ScoreChange": -0.596
+    },
+    {
+      "Country": "Haiti",
+      "Rank15": 119,
+      "Rank19": 147,
+      "RankChange": -28,
+      "ScoreChange": -0.921
+    },
+    {
+      "Country": "Mozambique",
+      "Rank15": 94,
+      "Rank19": 123,
+      "RankChange": -29,
+      "ScoreChange": -0.505
+    },
+    {
+      "Country": "Zimbabwe",
+      "Rank15": 115,
+      "Rank19": 146,
+      "RankChange": -31,
+      "ScoreChange": -0.947
+    },
+    {
+      "Country": "Swaziland",
+      "Rank15": 101,
+      "Rank19": 135,
+      "RankChange": -34,
+      "ScoreChange": -0.655
+    },
+    {
+      "Country": "Lesotho",
+      "Rank15": 97,
+      "Rank19": 144,
+      "RankChange": -47,
+      "ScoreChange": -1.096
+    },
+    {
+      "Country": "Zambia",
+      "Rank15": 85,
+      "Rank19": 138,
+      "RankChange": -53,
+      "ScoreChange": -1.022
+    },
+    {
+      "Country": "Venezuela",
+      "Rank15": 23,
+      "Rank19": 108,
+      "RankChange": -85,
+      "ScoreChange": -2.103
+    }
+  ],
+  "region_table_2019": [
+    {
+      "Region": "Australia and New Zealand",
+      "Mean_Score": 7.268,
+      "Median_Score": 7.268,
+      "Countries": 2
+    },
+    {
+      "Region": "North America",
+      "Mean_Score": 7.085,
+      "Median_Score": 7.085,
+      "Countries": 2
+    },
+    {
+      "Region": "Western Europe",
+      "Mean_Score": 6.842,
+      "Median_Score": 7.021,
+      "Countries": 21
+    },
+    {
+      "Region": "Latin America and Caribbean",
+      "Mean_Score": 5.954,
+      "Median_Score": 6.105,
+      "Countries": 21
+    },
+    {
+      "Region": "Eastern Asia",
+      "Mean_Score": 5.689,
+      "Median_Score": 5.658,
+      "Countries": 6
+    },
+    {
+      "Region": "Central and Eastern Europe",
+      "Mean_Score": 5.562,
+      "Median_Score": 5.529,
+      "Countries": 29
+    },
+    {
+      "Region": "Southeastern Asia",
+      "Mean_Score": 5.274,
+      "Median_Score": 5.192,
+      "Countries": 9
+    },
+    {
+      "Region": "Middle East and Northern Africa",
+      "Mean_Score": 5.237,
+      "Median_Score": 5.208,
+      "Countries": 19
+    },
+    {
+      "Region": "Southern Asia",
+      "Mean_Score": 4.527,
+      "Median_Score": 4.456,
+      "Countries": 7
+    },
+    {
+      "Region": "Sub-Saharan Africa",
+      "Mean_Score": 4.3,
+      "Median_Score": 4.404,
+      "Countries": 40
+    }
+  ],
+  "region_stats_2019": [
+    {
+      "Region": "Australia and New Zealand",
+      "Mean": 7.268,
+      "Median": 7.268,
+      "SD": 0.056,
+      "IQR": 0.04,
+      "N": 2
+    },
+    {
+      "Region": "North America",
+      "Mean": 7.085,
+      "Median": 7.085,
+      "SD": 0.273,
+      "IQR": 0.193,
+      "N": 2
+    },
+    {
+      "Region": "Western Europe",
+      "Mean": 6.842,
+      "Median": 7.021,
+      "SD": 0.711,
+      "IQR": 1.126,
+      "N": 21
+    },
+    {
+      "Region": "Latin America and Caribbean",
+      "Mean": 5.954,
+      "Median": 6.105,
+      "SD": 0.724,
+      "IQR": 0.521,
+      "N": 21
+    },
+    {
+      "Region": "Eastern Asia",
+      "Mean": 5.689,
+      "Median": 5.658,
+      "SD": 0.476,
+      "IQR": 0.571,
+      "N": 6
+    },
+    {
+      "Region": "Central and Eastern Europe",
+      "Mean": 5.562,
+      "Median": 5.529,
+      "SD": 0.583,
+      "IQR": 0.809,
+      "N": 29
+    },
+    {
+      "Region": "Southeastern Asia",
+      "Mean": 5.274,
+      "Median": 5.192,
+      "SD": 0.618,
+      "IQR": 0.835,
+      "N": 9
+    },
+    {
+      "Region": "Middle East and Northern Africa",
+      "Mean": 5.237,
+      "Median": 5.208,
+      "SD": 1.06,
+      "IQR": 1.605,
+      "N": 19
+    },
+    {
+      "Region": "Southern Asia",
+      "Mean": 4.527,
+      "Median": 4.456,
+      "SD": 0.793,
+      "IQR": 0.807,
+      "N": 7
+    },
+    {
+      "Region": "Sub-Saharan Africa",
+      "Mean": 4.3,
+      "Median": 4.404,
+      "SD": 0.625,
+      "IQR": 0.708,
+      "N": 40
+    }
+  ],
+  "sa_comparison_2019": [
+    {
+      "Country": "India",
+      "Rank": 140,
+      "Score": 4.015,
+      "GDP": 0.755,
+      "Social_Support": 0.765,
+      "Health": 0.588,
+      "Freedom": 0.498,
+      "Generosity": 0.2,
+      "Corruption": 0.085
+    },
+    {
+      "Country": "Pakistan",
+      "Rank": 67,
+      "Score": 5.653,
+      "GDP": 0.677,
+      "Social_Support": 0.886,
+      "Health": 0.535,
+      "Freedom": 0.313,
+      "Generosity": 0.22,
+      "Corruption": 0.098
+    },
+    {
+      "Country": "Bangladesh",
+      "Rank": 125,
+      "Score": 4.456,
+      "GDP": 0.562,
+      "Social_Support": 0.928,
+      "Health": 0.723,
+      "Freedom": 0.527,
+      "Generosity": 0.166,
+      "Corruption": 0.143
+    },
+    {
+      "Country": "Sri Lanka",
+      "Rank": 130,
+      "Score": 4.366,
+      "GDP": 0.949,
+      "Social_Support": 1.265,
+      "Health": 0.831,
+      "Freedom": 0.47,
+      "Generosity": 0.244,
+      "Corruption": 0.047
+    },
+    {
+      "Country": "Nepal",
+      "Rank": 100,
+      "Score": 4.913,
+      "GDP": 0.446,
+      "Social_Support": 1.226,
+      "Health": 0.677,
+      "Freedom": 0.439,
+      "Generosity": 0.285,
+      "Corruption": 0.089
+    },
+    {
+      "Country": "China",
+      "Rank": 93,
+      "Score": 5.191,
+      "GDP": 1.029,
+      "Social_Support": 1.125,
+      "Health": 0.893,
+      "Freedom": 0.521,
+      "Generosity": 0.058,
+      "Corruption": 0.1
+    }
+  ],
+  "india_by_year": [
+    {
+      "Year": 2015,
+      "Rank": 117,
+      "Score": 4.565,
+      "Pct_Rank": 0.266
+    },
+    {
+      "Year": 2016,
+      "Rank": 118,
+      "Score": 4.404,
+      "Pct_Rank": 0.255
+    },
+    {
+      "Year": 2017,
+      "Rank": 122,
+      "Score": 4.31500005722046,
+      "Pct_Rank": 0.219
+    },
+    {
+      "Year": 2018,
+      "Rank": 133,
+      "Score": 4.19,
+      "Pct_Rank": 0.154
+    },
+    {
+      "Year": 2019,
+      "Rank": 140,
+      "Score": 4.015,
+      "Pct_Rank": 0.109
+    }
+  ],
+  "ci95_global_2019": {
+    "lower": 5.231,
+    "upper": 5.583,
+    "mean": 5.407
+  },
+  "anova": {
+    "F": 26.088,
+    "p": 0.0,
+    "eta2": 0.617
+  },
+  "paired_ttest": {
+    "t": 1.376,
+    "p": 0.1708,
+    "cohen_d": 0.112,
+    "n": 152
+  },
+  "betas": {
+    "GDP": 0.308,
+    "Social_Support": 0.335,
+    "Health": 0.26,
+    "Freedom": 0.208,
+    "Generosity": 0.047,
+    "Corruption": 0.092
+  },
+  "r2_regression": 0.779,
+  "generosity_r": 0.076,
+  "generosity_p": 0.3468,
+  "strong_pairs_08": [
+    [
+      "GDP",
+      "Health",
+      0.835
+    ]
+  ],
+  "spearman_score_row": {
+    "GDP": 0.806,
+    "Social_Support": 0.648,
+    "Health": 0.762,
+    "Freedom": 0.545,
+    "Generosity": 0.123,
+    "Corruption": 0.273
+  }
+}
